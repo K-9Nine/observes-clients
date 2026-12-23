@@ -1,0 +1,480 @@
+{
+  "displayName": "Observes",
+  "name": "observes",
+  "group": [
+    "transform"
+  ],
+  "version": 1,
+  "subtitle": "={{$parameter[\"operation\"]}}",
+  "description": "Dated facts about domains you name, from the Observes domain intelligence API (lookup only)",
+  "defaults": {
+    "name": "Observes"
+  },
+  "inputs": [
+    "main"
+  ],
+  "outputs": [
+    "main"
+  ],
+  "credentials": [
+    {
+      "name": "observesApi",
+      "required": true
+    }
+  ],
+  "requestDefaults": {
+    "baseURL": "={{$credentials.baseUrl}}",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    }
+  },
+  "properties": [
+    {
+      "displayName": "Operation",
+      "name": "operation",
+      "type": "options",
+      "noDataExpression": true,
+      "options": [
+        {
+          "name": "The latest facts for a domain",
+          "value": "getDomain",
+          "action": "The latest facts for a domain",
+          "description": "The latest facts for a domain",
+          "routing": {
+            "request": {
+              "method": "GET",
+              "url": "=/v1/domains/{{encodeURIComponent($parameter.domain)}}"
+            }
+          }
+        },
+        {
+          "name": "The latest facts for a domain given in any form",
+          "value": "lookupDomain",
+          "action": "The latest facts for a domain given in any form",
+          "description": "The same answer as GET /v1/domains/{domain}, for a domain given as a URL, an email-style host or any form a path cannot carry.",
+          "routing": {
+            "request": {
+              "method": "POST",
+              "url": "=/v1/domains/lookup"
+            }
+          }
+        },
+        {
+          "name": "One field's history for a domain",
+          "value": "getDomainHistory",
+          "action": "One field's history for a domain",
+          "description": "One field's history for a domain",
+          "routing": {
+            "request": {
+              "method": "GET",
+              "url": "=/v1/domains/{{encodeURIComponent($parameter.domain)}}/history"
+            }
+          }
+        },
+        {
+          "name": "Every change to a domain's served fields",
+          "value": "getDomainChanges",
+          "action": "Every change to a domain's served fields",
+          "description": "Every change to a domain's served fields",
+          "routing": {
+            "request": {
+              "method": "GET",
+              "url": "=/v1/domains/{{encodeURIComponent($parameter.domain)}}/changes"
+            }
+          }
+        },
+        {
+          "name": "Version evidence for a domain against one public advisory (potential exposure only)",
+          "value": "getDomainExposure",
+          "action": "Version evidence for a domain against one public advisory (potential exposure only)",
+          "description": "Needs exposure:read as well as domain:read. exposure:read is granted to a named account by the operator; no plan carries it and it cannot be self-served. The answer states what version evidence was recorded and how it sits against the advisory's published ranges. It never states that a host is vulnerable.",
+          "routing": {
+            "request": {
+              "method": "GET",
+              "url": "=/v1/domains/{{encodeURIComponent($parameter.domain)}}/exposure"
+            }
+          }
+        },
+        {
+          "name": "The latest facts for many domains at one snapshot",
+          "value": "batchDomains",
+          "action": "The latest facts for many domains at one snapshot",
+          "description": "Up to your plan's batch_max_rows rows. Each row costs one rate-limit token and, for a domain new this period, one unit. Rows past the allowance are answered quota_exceeded and are not read.",
+          "routing": {
+            "request": {
+              "method": "POST",
+              "url": "=/v1/domains/batch"
+            }
+          }
+        },
+        {
+          "name": "Your plan, allowances and use this period",
+          "value": "getUsage",
+          "action": "Your plan, allowances and use this period",
+          "description": "Your plan, allowances and use this period",
+          "routing": {
+            "request": {
+              "method": "GET",
+              "url": "=/v1/usage"
+            }
+          }
+        },
+        {
+          "name": "Version evidence for a list of your own domains against one public advisory (potential exposure only)",
+          "value": "batchDomainExposure",
+          "action": "Version evidence for a list of your own domains against one public advisory (potential exposure only)",
+          "description": "Needs exposure:read and batch:read as well as domain:read. exposure:read is granted to a named account by the operator; no plan carries it and it cannot be self-served. The request names one advisory and the domains you supply: there is no listing and no search across domains. Each row is the answer GET /v1/domains/{domain}/exposure gives for that domain, all at one snapshot. Up to your plan's batch_max_rows rows. Each row costs one rate-limit token and, for a domain new this period, one unit. Rows past the allowance are answered quota_exceeded and are not read. The route takes no parameter.",
+          "routing": {
+            "request": {
+              "method": "POST",
+              "url": "=/v1/domains/exposure/batch"
+            }
+          }
+        }
+      ],
+      "default": "getDomain"
+    },
+    {
+      "displayName": "Domain",
+      "name": "domain",
+      "type": "string",
+      "default": "",
+      "description": "A bare host, such as example.co.uk or www.example.co.uk. A full URL goes in the body of POST /v1/domains/lookup.",
+      "displayOptions": {
+        "show": {
+          "operation": [
+            "getDomain",
+            "getDomainHistory",
+            "getDomainChanges",
+            "getDomainExposure"
+          ]
+        }
+      },
+      "required": true,
+      "placeholder": "example.co.uk"
+    },
+    {
+      "displayName": "Observed Until",
+      "name": "observed_until",
+      "type": "string",
+      "default": "",
+      "description": "Answer from what was observed up to this instant (zoned ISO 8601, no later than now), as Observes holds it now: a check made by then but loaded later is included. To reproduce an answer as it was given, replay its snapshot token. Needs domain_history:read.",
+      "displayOptions": {
+        "show": {
+          "operation": [
+            "getDomain"
+          ]
+        }
+      },
+      "routing": {
+        "send": {
+          "type": "query",
+          "property": "observed_until",
+          "value": "={{ $value || undefined }}"
+        }
+      }
+    },
+    {
+      "displayName": "Snapshot",
+      "name": "snapshot",
+      "type": "string",
+      "default": "",
+      "description": "Replay the answer at an earlier public snapshot, exactly as an earlier answer gave it. Kept for 24 months after it is superseded. Needs domain_history:read.",
+      "displayOptions": {
+        "show": {
+          "operation": [
+            "getDomain",
+            "getDomainHistory",
+            "getDomainChanges",
+            "getDomainExposure"
+          ]
+        }
+      },
+      "routing": {
+        "send": {
+          "type": "query",
+          "property": "snapshot",
+          "value": "={{ $value || undefined }}"
+        }
+      }
+    },
+    {
+      "displayName": "Domain",
+      "name": "domain",
+      "type": "string",
+      "default": "",
+      "description": "",
+      "displayOptions": {
+        "show": {
+          "operation": [
+            "lookupDomain"
+          ]
+        }
+      },
+      "required": true,
+      "placeholder": "example.co.uk",
+      "routing": {
+        "send": {
+          "type": "body",
+          "property": "domain"
+        }
+      }
+    },
+    {
+      "displayName": "Field",
+      "name": "field",
+      "type": "options",
+      "default": "",
+      "description": "One served field name. On /history it is required, except with cursor, which carries it. On /changes it is optional and narrows the answer to that field's changes.",
+      "displayOptions": {
+        "show": {
+          "operation": [
+            "getDomainHistory",
+            "getDomainChanges"
+          ]
+        }
+      },
+      "options": [
+        {
+          "name": "(Any)",
+          "value": ""
+        },
+        {
+          "name": "dns_ns",
+          "value": "dns_ns"
+        },
+        {
+          "name": "dns_a",
+          "value": "dns_a"
+        },
+        {
+          "name": "dns_aaaa",
+          "value": "dns_aaaa"
+        },
+        {
+          "name": "dns_www_cname",
+          "value": "dns_www_cname"
+        },
+        {
+          "name": "dns_caa",
+          "value": "dns_caa"
+        },
+        {
+          "name": "dns_ds",
+          "value": "dns_ds"
+        },
+        {
+          "name": "dns_mx",
+          "value": "dns_mx"
+        },
+        {
+          "name": "spf_records",
+          "value": "spf_records"
+        },
+        {
+          "name": "spf_assessment",
+          "value": "spf_assessment"
+        },
+        {
+          "name": "dmarc_records",
+          "value": "dmarc_records"
+        },
+        {
+          "name": "dmarc_assessment",
+          "value": "dmarc_assessment"
+        },
+        {
+          "name": "mta_sts_records",
+          "value": "mta_sts_records"
+        },
+        {
+          "name": "tls_rpt_records",
+          "value": "tls_rpt_records"
+        },
+        {
+          "name": "bimi_records",
+          "value": "bimi_records"
+        },
+        {
+          "name": "tls_certificate",
+          "value": "tls_certificate"
+        },
+        {
+          "name": "tls_verification",
+          "value": "tls_verification"
+        },
+        {
+          "name": "tls_session",
+          "value": "tls_session"
+        },
+        {
+          "name": "tls_validation_level",
+          "value": "tls_validation_level"
+        },
+        {
+          "name": "https_available",
+          "value": "https_available"
+        },
+        {
+          "name": "http_status",
+          "value": "http_status"
+        },
+        {
+          "name": "http_redirect_target",
+          "value": "http_redirect_target"
+        },
+        {
+          "name": "hsts_assessment",
+          "value": "hsts_assessment"
+        },
+        {
+          "name": "http_security_headers",
+          "value": "http_security_headers"
+        }
+      ],
+      "routing": {
+        "send": {
+          "type": "query",
+          "property": "field",
+          "value": "={{ $value || undefined }}"
+        }
+      }
+    },
+    {
+      "displayName": "Since",
+      "name": "since",
+      "type": "string",
+      "default": "",
+      "description": "The window's start (zoned ISO 8601).",
+      "displayOptions": {
+        "show": {
+          "operation": [
+            "getDomainHistory",
+            "getDomainChanges"
+          ]
+        }
+      },
+      "routing": {
+        "send": {
+          "type": "query",
+          "property": "since",
+          "value": "={{ $value || undefined }}"
+        }
+      }
+    },
+    {
+      "displayName": "Until",
+      "name": "until",
+      "type": "string",
+      "default": "",
+      "description": "The window's end (zoned ISO 8601, no later than now).",
+      "displayOptions": {
+        "show": {
+          "operation": [
+            "getDomainHistory",
+            "getDomainChanges"
+          ]
+        }
+      },
+      "routing": {
+        "send": {
+          "type": "query",
+          "property": "until",
+          "value": "={{ $value || undefined }}"
+        }
+      }
+    },
+    {
+      "displayName": "Cursor",
+      "name": "cursor",
+      "type": "string",
+      "default": "",
+      "description": "Continues one truncated history or changes answer: the next_cursor that answer gave, sent alone (any other parameter beside it is refused). It is bound to this domain, this route, your account, the kind of key (live or test) and the snapshot of the first answer, and every page is read at that snapshot. On any other route a cursor is refused as pagination.",
+      "displayOptions": {
+        "show": {
+          "operation": [
+            "getDomainHistory",
+            "getDomainChanges"
+          ]
+        }
+      },
+      "routing": {
+        "send": {
+          "type": "query",
+          "property": "cursor",
+          "value": "={{ $value || undefined }}"
+        }
+      }
+    },
+    {
+      "displayName": "Advisory",
+      "name": "advisory",
+      "type": "string",
+      "default": "",
+      "description": "The id of a public advisory this service holds: a CVE id (CVE-2026-12345) or a GHSA id.",
+      "displayOptions": {
+        "show": {
+          "operation": [
+            "getDomainExposure"
+          ]
+        }
+      },
+      "required": true,
+      "routing": {
+        "send": {
+          "type": "query",
+          "property": "advisory",
+          "value": "={{ $value || undefined }}"
+        }
+      }
+    },
+    {
+      "displayName": "Domains",
+      "name": "items",
+      "type": "string",
+      "default": "",
+      "description": "The domains to read, one per line or separated by commas",
+      "displayOptions": {
+        "show": {
+          "operation": [
+            "batchDomains",
+            "batchDomainExposure"
+          ]
+        }
+      },
+      "required": true,
+      "typeOptions": {
+        "rows": 4
+      },
+      "routing": {
+        "send": {
+          "type": "body",
+          "property": "items",
+          "value": "={{ String($value).split(/[\\n,]/).map((s) => s.trim()).filter(Boolean).map((domain) => ({ domain })) }}"
+        }
+      }
+    },
+    {
+      "displayName": "Advisory",
+      "name": "advisory",
+      "type": "string",
+      "default": "",
+      "description": "One CVE or GHSA id, such as CVE-2021-23017.",
+      "displayOptions": {
+        "show": {
+          "operation": [
+            "batchDomainExposure"
+          ]
+        }
+      },
+      "required": true,
+      "routing": {
+        "send": {
+          "type": "body",
+          "property": "advisory"
+        }
+      }
+    }
+  ]
+}

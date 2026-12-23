@@ -1,0 +1,1061 @@
+{
+  "auth": {
+    "bearer": [
+      {
+        "key": "token",
+        "type": "string",
+        "value": "{{apiKey}}"
+      }
+    ],
+    "type": "bearer"
+  },
+  "info": {
+    "description": "Points at the public sandbox, which serves fixed synthetic data for example.co.uk; live access is not available yet. Set apiKey to your key; a test key reads the fixed sandbox (example.co.uk) and is never charged. Saved responses come from the synthetic test environment; every host in them is synthetic.",
+    "name": "Observes domain intelligence API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "The latest facts for a domain",
+      "request": {
+        "description": "The latest facts for a domain",
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "domains",
+            "{{domain}}"
+          ],
+          "query": [
+            {
+              "description": "Answer from what was observed up to this instant (zoned ISO 8601, no later than now), as Observes holds it now: a check made by then but loaded later is included. To reproduce an answer as it was given, replay its `snapshot` token. Needs `domain_history:read`.",
+              "disabled": true,
+              "key": "observed_until",
+              "value": ""
+            },
+            {
+              "description": "Replay the answer at an earlier public snapshot, exactly as an earlier answer gave it. Kept for 24 months after it is superseded. Needs `domain_history:read`.",
+              "disabled": true,
+              "key": "snapshot",
+              "value": ""
+            }
+          ],
+          "raw": "{{baseUrl}}/v1/domains/{{domain}}"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"billing\": {\n    \"charge\": \"new_unit\",\n    \"domain_id\": \"domain:ashgrove-synthetic.co.uk\"\n  },\n  \"collection\": {\n    \"certificate_logged\": \"not_held\",\n    \"certificate_served\": {\n      \"failures\": \"not_recorded\",\n      \"last_checked_at\": \"not_recorded\",\n      \"last_confirmed_at\": \"not_recorded\"\n    },\n    \"dns\": {\n      \"failures\": 0,\n      \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T03:00:00Z\"\n    },\n    \"registry\": \"not_held\",\n    \"website\": {\n      \"failures\": \"not_recorded\",\n      \"last_checked_at\": \"not_recorded\",\n      \"last_confirmed_at\": \"not_recorded\"\n    }\n  },\n  \"domain\": \"ashgrove-synthetic.co.uk\",\n  \"failed_checks\": [],\n  \"fields\": {\n    \"dns_mx\": {\n      \"basis\": \"observed\",\n      \"earlier\": [],\n      \"evidence\": {\n        \"record_version\": \"obsv_4bcd1f6091bab08d7408fffe\"\n      },\n      \"last_changed_at\": \"2026-11-09T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T03:00:00Z\",\n      \"observed_at\": \"2026-11-09T03:00:00Z\",\n      \"value\": [\n        {\n          \"host\": \"mx.hosting-a.invalid\",\n          \"priority\": 10\n        }\n      ]\n    },\n    \"dns_ns\": {\n      \"basis\": \"observed\",\n      \"earlier\": [\n        {\n          \"observed_at\": \"2026-11-09T03:00:00Z\",\n          \"value\": [\n            \"ns1.hosting-a.invalid\",\n            \"ns2.hosting-a.invalid\"\n          ]\n        }\n      ],\n      \"evidence\": {\n        \"record_version\": \"obsv_aa9fe2447f725f1fadc3d71e\"\n      },\n      \"last_changed_at\": \"2026-11-23T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T03:00:00Z\",\n      \"observed_at\": \"2026-11-23T03:00:00Z\",\n      \"value\": [\n        \"ns1.hosting-b.invalid\",\n        \"ns2.hosting-b.invalid\"\n      ]\n    },\n    \"spf_records\": {\n      \"basis\": \"observed\",\n      \"earlier\": [],\n      \"evidence\": {\n        \"record_version\": \"obsv_ed94ca560241ce898d6ecf4e\"\n      },\n      \"last_changed_at\": \"2026-11-09T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T03:00:00Z\",\n      \"observed_at\": \"2026-11-09T03:00:00Z\",\n      \"value\": [\n        \"v=spf1 include:_spf.hosting-a.invalid -all\"\n      ]\n    }\n  },\n  \"findings\": [],\n  \"first_observed_at\": \"2026-11-09T03:00:00Z\",\n  \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n  \"last_observed_at\": \"2026-11-23T03:00:00Z\",\n  \"normalised\": false,\n  \"not_assessed\": [\n    {\n      \"item\": \"CAA\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"DNSSEC\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"DMARC\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"Certificate verification\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"Certificate expiry\",\n      \"reason\": \"Not recorded (this item is recorded only when present)\"\n    },\n    {\n      \"item\": \"HTTPS\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"HSTS\",\n      \"reason\": \"Not recorded (this item is recorded only when present)\"\n    },\n    {\n      \"item\": \"Security headers\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"DKIM\",\n      \"reason\": \"Not collected. A DKIM key is published under a selector chosen by the sender, and Observes does not collect or guess selectors\"\n    },\n    {\n      \"item\": \"Support for deprecated TLS versions\",\n      \"reason\": \"Not collected. Observes' client refuses versions before TLS 1.2, so it cannot see whether a server still offers them\"\n    }\n  ],\n  \"not_recorded\": [\n    \"dns_a\",\n    \"dns_aaaa\",\n    \"dns_www_cname\",\n    \"dns_caa\",\n    \"dns_ds\",\n    \"spf_assessment\",\n    \"dmarc_records\",\n    \"dmarc_assessment\",\n    \"mta_sts_records\",\n    \"tls_rpt_records\",\n    \"bimi_records\",\n    \"tls_certificate\",\n    \"tls_verification\",\n    \"tls_session\",\n    \"tls_validation_level\",\n    \"https_available\",\n    \"http_status\",\n    \"http_redirect_target\",\n    \"hsts_assessment\",\n    \"http_security_headers\"\n  ],\n  \"provenance\": {\n    \"attribution\": \"Collected by Observes.\",\n    \"environment\": \"live\",\n    \"receipt\": \"<signed receipt>\",\n    \"request_id\": \"<request id>\",\n    \"scopes\": [\n      \"batch:read\",\n      \"domain:read\",\n      \"domain_history:read\",\n      \"evidence:read\",\n      \"identity:read\",\n      \"surface:read\"\n    ],\n    \"served_at\": \"2026-12-11T12:00:00Z\",\n    \"suffix_list\": {\n      \"commit\": \"e56d8b1472585675d92eb86b4e02a140a6ef11e0\",\n      \"commit_date\": \"2026-11-16T22:30:44Z\",\n      \"upstream\": \"https://github.com/publicsuffix/list\"\n    }\n  },\n  \"requested_host\": \"ashgrove-synthetic.co.uk\",\n  \"served\": true,\n  \"served_as\": \"ashgrove-synthetic.co.uk\",\n  \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n  \"snapshot_as_of\": \"2026-12-07T04:00:00Z\",\n  \"withdrawn\": [],\n  \"withheld\": [\n    {\n      \"field\": \"dns_txt\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    },\n    {\n      \"field\": \"http_etag\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    },\n    {\n      \"field\": \"http_technology_banners\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    },\n    {\n      \"field\": \"tls_certificate_identity\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    }\n  ]\n}",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "latest (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "ashgrove-synthetic.co.uk"
+              ],
+              "raw": "{{baseUrl}}/v1/domains/ashgrove-synthetic.co.uk"
+            }
+          },
+          "status": "200"
+        },
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"billing\": {\n    \"charge\": \"repeat_read\",\n    \"domain_id\": \"domain:ashgrove-synthetic.co.uk\"\n  },\n  \"collection\": {\n    \"certificate_logged\": \"not_held\",\n    \"certificate_served\": {\n      \"failures\": \"not_recorded\",\n      \"last_checked_at\": \"not_recorded\",\n      \"last_confirmed_at\": \"not_recorded\"\n    },\n    \"dns\": {\n      \"failures\": 0,\n      \"last_checked_at\": \"2026-11-16T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-11-16T03:00:00Z\"\n    },\n    \"registry\": \"not_held\",\n    \"website\": {\n      \"failures\": \"not_recorded\",\n      \"last_checked_at\": \"not_recorded\",\n      \"last_confirmed_at\": \"not_recorded\"\n    }\n  },\n  \"domain\": \"ashgrove-synthetic.co.uk\",\n  \"failed_checks\": [],\n  \"fields\": {\n    \"dns_mx\": {\n      \"basis\": \"observed\",\n      \"earlier\": [],\n      \"evidence\": {\n        \"record_version\": \"obsv_4bcd1f6091bab08d7408fffe\"\n      },\n      \"last_changed_at\": \"2026-11-09T03:00:00Z\",\n      \"last_checked_at\": \"2026-11-16T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-11-16T03:00:00Z\",\n      \"observed_at\": \"2026-11-09T03:00:00Z\",\n      \"value\": [\n        {\n          \"host\": \"mx.hosting-a.invalid\",\n          \"priority\": 10\n        }\n      ]\n    },\n    \"dns_ns\": {\n      \"basis\": \"observed\",\n      \"earlier\": [],\n      \"evidence\": {\n        \"record_version\": \"obsv_c3e852083ffdf6619e0cd9e5\"\n      },\n      \"last_changed_at\": \"2026-11-09T03:00:00Z\",\n      \"last_checked_at\": \"2026-11-16T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-11-16T03:00:00Z\",\n      \"observed_at\": \"2026-11-09T03:00:00Z\",\n      \"value\": [\n        \"ns1.hosting-a.invalid\",\n        \"ns2.hosting-a.invalid\"\n      ]\n    },\n    \"spf_records\": {\n      \"basis\": \"observed\",\n      \"earlier\": [],\n      \"evidence\": {\n        \"record_version\": \"obsv_ed94ca560241ce898d6ecf4e\"\n      },\n      \"last_changed_at\": \"2026-11-09T03:00:00Z\",\n      \"last_checked_at\": \"2026-11-16T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-11-16T03:00:00Z\",\n      \"observed_at\": \"2026-11-09T03:00:00Z\",\n      \"value\": [\n        \"v=spf1 include:_spf.hosting-a.invalid -all\"\n      ]\n    }\n  },\n  \"findings\": [],\n  \"first_observed_at\": \"2026-11-09T03:00:00Z\",\n  \"last_checked_at\": \"2026-11-16T03:00:00Z\",\n  \"last_observed_at\": \"2026-11-09T03:00:00Z\",\n  \"normalised\": false,\n  \"not_assessed\": [\n    {\n      \"item\": \"CAA\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"DNSSEC\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"DMARC\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"Certificate verification\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"Certificate expiry\",\n      \"reason\": \"Not recorded (this item is recorded only when present)\"\n    },\n    {\n      \"item\": \"HTTPS\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"HSTS\",\n      \"reason\": \"Not recorded (this item is recorded only when present)\"\n    },\n    {\n      \"item\": \"Security headers\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"DKIM\",\n      \"reason\": \"Not collected. A DKIM key is published under a selector chosen by the sender, and Observes does not collect or guess selectors\"\n    },\n    {\n      \"item\": \"Support for deprecated TLS versions\",\n      \"reason\": \"Not collected. Observes' client refuses versions before TLS 1.2, so it cannot see whether a server still offers them\"\n    }\n  ],\n  \"not_recorded\": [\n    \"dns_a\",\n    \"dns_aaaa\",\n    \"dns_www_cname\",\n    \"dns_caa\",\n    \"dns_ds\",\n    \"spf_assessment\",\n    \"dmarc_records\",\n    \"dmarc_assessment\",\n    \"mta_sts_records\",\n    \"tls_rpt_records\",\n    \"bimi_records\",\n    \"tls_certificate\",\n    \"tls_verification\",\n    \"tls_session\",\n    \"tls_validation_level\",\n    \"https_available\",\n    \"http_status\",\n    \"http_redirect_target\",\n    \"hsts_assessment\",\n    \"http_security_headers\"\n  ],\n  \"observed_until\": \"2026-11-16T03:30:00Z\",\n  \"provenance\": {\n    \"attribution\": \"Collected by Observes.\",\n    \"environment\": \"live\",\n    \"receipt\": \"<signed receipt>\",\n    \"request_id\": \"<request id>\",\n    \"scopes\": [\n      \"batch:read\",\n      \"domain:read\",\n      \"domain_history:read\",\n      \"evidence:read\",\n      \"identity:read\",\n      \"surface:read\"\n    ],\n    \"served_at\": \"2026-12-11T12:00:00Z\",\n    \"suffix_list\": {\n      \"commit\": \"e56d8b1472585675d92eb86b4e02a140a6ef11e0\",\n      \"commit_date\": \"2026-11-16T22:30:44Z\",\n      \"upstream\": \"https://github.com/publicsuffix/list\"\n    }\n  },\n  \"requested_host\": \"ashgrove-synthetic.co.uk\",\n  \"served\": true,\n  \"served_as\": \"ashgrove-synthetic.co.uk\",\n  \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n  \"snapshot_as_of\": \"2026-12-07T04:00:00Z\",\n  \"withdrawn\": [],\n  \"withheld\": [\n    {\n      \"field\": \"dns_txt\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    },\n    {\n      \"field\": \"http_etag\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    },\n    {\n      \"field\": \"http_technology_banners\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    },\n    {\n      \"field\": \"tls_certificate_identity\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    }\n  ]\n}",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "point_in_time (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "ashgrove-synthetic.co.uk"
+              ],
+              "query": [
+                {
+                  "key": "observed_until",
+                  "value": "2026-11-16T03:30:00Z"
+                }
+              ],
+              "raw": "{{baseUrl}}/v1/domains/ashgrove-synthetic.co.uk?observed_until=2026-11-16T03:30:00Z"
+            }
+          },
+          "status": "200"
+        },
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"billing\": {\n    \"charge\": \"repeat_read\",\n    \"domain_id\": \"domain:ashgrove-synthetic.co.uk\"\n  },\n  \"collection\": {\n    \"certificate_logged\": \"not_held\",\n    \"certificate_served\": {\n      \"failures\": \"not_recorded\",\n      \"last_checked_at\": \"not_recorded\",\n      \"last_confirmed_at\": \"not_recorded\"\n    },\n    \"dns\": {\n      \"failures\": 0,\n      \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T03:00:00Z\"\n    },\n    \"registry\": \"not_held\",\n    \"website\": {\n      \"failures\": \"not_recorded\",\n      \"last_checked_at\": \"not_recorded\",\n      \"last_confirmed_at\": \"not_recorded\"\n    }\n  },\n  \"domain\": \"ashgrove-synthetic.co.uk\",\n  \"failed_checks\": [],\n  \"fields\": {\n    \"dns_mx\": {\n      \"basis\": \"observed\",\n      \"earlier\": [],\n      \"evidence\": {\n        \"record_version\": \"obsv_4bcd1f6091bab08d7408fffe\"\n      },\n      \"last_changed_at\": \"2026-11-09T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T03:00:00Z\",\n      \"observed_at\": \"2026-11-09T03:00:00Z\",\n      \"value\": [\n        {\n          \"host\": \"mx.hosting-a.invalid\",\n          \"priority\": 10\n        }\n      ]\n    },\n    \"dns_ns\": {\n      \"basis\": \"observed\",\n      \"earlier\": [\n        {\n          \"observed_at\": \"2026-11-09T03:00:00Z\",\n          \"value\": [\n            \"ns1.hosting-a.invalid\",\n            \"ns2.hosting-a.invalid\"\n          ]\n        }\n      ],\n      \"evidence\": {\n        \"record_version\": \"obsv_aa9fe2447f725f1fadc3d71e\"\n      },\n      \"last_changed_at\": \"2026-11-23T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T03:00:00Z\",\n      \"observed_at\": \"2026-11-23T03:00:00Z\",\n      \"value\": [\n        \"ns1.hosting-b.invalid\",\n        \"ns2.hosting-b.invalid\"\n      ]\n    },\n    \"spf_records\": {\n      \"basis\": \"observed\",\n      \"earlier\": [],\n      \"evidence\": {\n        \"record_version\": \"obsv_ed94ca560241ce898d6ecf4e\"\n      },\n      \"last_changed_at\": \"2026-11-09T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T03:00:00Z\",\n      \"observed_at\": \"2026-11-09T03:00:00Z\",\n      \"value\": [\n        \"v=spf1 include:_spf.hosting-a.invalid -all\"\n      ]\n    }\n  },\n  \"findings\": [],\n  \"first_observed_at\": \"2026-11-09T03:00:00Z\",\n  \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n  \"last_observed_at\": \"2026-11-23T03:00:00Z\",\n  \"normalised\": false,\n  \"not_assessed\": [\n    {\n      \"item\": \"CAA\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"DNSSEC\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"DMARC\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"Certificate verification\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"Certificate expiry\",\n      \"reason\": \"Not recorded (this item is recorded only when present)\"\n    },\n    {\n      \"item\": \"HTTPS\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"HSTS\",\n      \"reason\": \"Not recorded (this item is recorded only when present)\"\n    },\n    {\n      \"item\": \"Security headers\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"DKIM\",\n      \"reason\": \"Not collected. A DKIM key is published under a selector chosen by the sender, and Observes does not collect or guess selectors\"\n    },\n    {\n      \"item\": \"Support for deprecated TLS versions\",\n      \"reason\": \"Not collected. Observes' client refuses versions before TLS 1.2, so it cannot see whether a server still offers them\"\n    }\n  ],\n  \"not_recorded\": [\n    \"dns_a\",\n    \"dns_aaaa\",\n    \"dns_www_cname\",\n    \"dns_caa\",\n    \"dns_ds\",\n    \"spf_assessment\",\n    \"dmarc_records\",\n    \"dmarc_assessment\",\n    \"mta_sts_records\",\n    \"tls_rpt_records\",\n    \"bimi_records\",\n    \"tls_certificate\",\n    \"tls_verification\",\n    \"tls_session\",\n    \"tls_validation_level\",\n    \"https_available\",\n    \"http_status\",\n    \"http_redirect_target\",\n    \"hsts_assessment\",\n    \"http_security_headers\"\n  ],\n  \"provenance\": {\n    \"attribution\": \"Collected by Observes.\",\n    \"environment\": \"live\",\n    \"receipt\": \"<signed receipt>\",\n    \"request_id\": \"<request id>\",\n    \"scopes\": [\n      \"batch:read\",\n      \"domain:read\",\n      \"domain_history:read\",\n      \"evidence:read\",\n      \"identity:read\",\n      \"surface:read\"\n    ],\n    \"served_at\": \"2026-12-11T12:00:00Z\",\n    \"suffix_list\": {\n      \"commit\": \"e56d8b1472585675d92eb86b4e02a140a6ef11e0\",\n      \"commit_date\": \"2026-11-16T22:30:44Z\",\n      \"upstream\": \"https://github.com/publicsuffix/list\"\n    }\n  },\n  \"requested_host\": \"ashgrove-synthetic.co.uk\",\n  \"served\": true,\n  \"served_as\": \"ashgrove-synthetic.co.uk\",\n  \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n  \"snapshot_as_of\": \"2026-12-07T04:00:00Z\",\n  \"withdrawn\": [],\n  \"withheld\": [\n    {\n      \"field\": \"dns_txt\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    },\n    {\n      \"field\": \"http_etag\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    },\n    {\n      \"field\": \"http_technology_banners\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    },\n    {\n      \"field\": \"tls_certificate_identity\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    }\n  ]\n}",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "replay (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "ashgrove-synthetic.co.uk"
+              ],
+              "query": [
+                {
+                  "key": "snapshot",
+                  "value": "v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6"
+                }
+              ],
+              "raw": "{{baseUrl}}/v1/domains/ashgrove-synthetic.co.uk?snapshot=v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6"
+            }
+          },
+          "status": "200"
+        },
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"billing\": {\n    \"charge\": \"new_unit\",\n    \"domain_id\": \"domain:unseen-synthetic.co.uk\"\n  },\n  \"domain\": \"unseen-synthetic.co.uk\",\n  \"normalised\": false,\n  \"provenance\": {\n    \"attribution\": \"Collected by Observes.\",\n    \"environment\": \"live\",\n    \"receipt\": \"<signed receipt>\",\n    \"request_id\": \"<request id>\",\n    \"scopes\": [\n      \"batch:read\",\n      \"domain:read\",\n      \"domain_history:read\",\n      \"evidence:read\",\n      \"identity:read\",\n      \"surface:read\"\n    ],\n    \"served_at\": \"2026-12-11T12:00:00Z\",\n    \"suffix_list\": {\n      \"commit\": \"e56d8b1472585675d92eb86b4e02a140a6ef11e0\",\n      \"commit_date\": \"2026-11-16T22:30:44Z\",\n      \"upstream\": \"https://github.com/publicsuffix/list\"\n    }\n  },\n  \"requested_host\": \"unseen-synthetic.co.uk\",\n  \"served\": false,\n  \"served_as\": \"unseen-synthetic.co.uk\",\n  \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n  \"snapshot_as_of\": \"2026-12-07T04:00:00Z\"\n}",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "not_served (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "unseen-synthetic.co.uk"
+              ],
+              "raw": "{{baseUrl}}/v1/domains/unseen-synthetic.co.uk"
+            }
+          },
+          "status": "200"
+        },
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"billing\": {\n    \"charge\": \"sandbox\",\n    \"domain_id\": \"domain:example.co.uk\"\n  },\n  \"collection\": {\n    \"certificate_logged\": \"not_held\",\n    \"certificate_served\": {\n      \"failures\": 0,\n      \"last_checked_at\": \"2026-12-01T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-01T03:00:00Z\"\n    },\n    \"dns\": {\n      \"failures\": 0,\n      \"last_checked_at\": \"2026-12-01T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-01T03:00:00Z\"\n    },\n    \"registry\": \"not_held\",\n    \"website\": {\n      \"failures\": 0,\n      \"last_checked_at\": \"2026-12-01T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-01T03:00:00Z\"\n    }\n  },\n  \"domain\": \"example.co.uk\",\n  \"failed_checks\": [],\n  \"fields\": {\n    \"dmarc_assessment\": {\n      \"basis\": \"derived\",\n      \"earlier\": [\n        {\n          \"observed_at\": \"2026-09-01T03:00:00Z\",\n          \"value\": {\n            \"derived_from\": \"dmarc_records\",\n            \"p\": \"none\",\n            \"record_count\": 1,\n            \"rua_present\": false,\n            \"sp\": null,\n            \"state\": \"single\"\n          }\n        }\n      ],\n      \"evidence\": {\n        \"record_version\": \"obsv_e5a79ef75aeacd415d8aaf06\"\n      },\n      \"last_changed_at\": \"2026-12-01T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-01T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-01T03:00:00Z\",\n      \"observed_at\": \"2026-12-01T03:00:00Z\",\n      \"value\": {\n        \"derived_from\": \"dmarc_records\",\n        \"p\": \"reject\",\n        \"record_count\": 1,\n        \"rua_present\": true,\n        \"sp\": null,\n        \"state\": \"single\"\n      }\n    },\n    \"dmarc_records\": {\n      \"basis\": \"observed\",\n      \"earlier\": [\n        {\n          \"observed_at\": \"2026-09-01T03:00:00Z\",\n          \"value\": [\n            \"v=DMARC1; p=none\"\n          ]\n        }\n      ],\n      \"evidence\": {\n        \"record_version\": \"obsv_f12ae04976359dc5faa96404\"\n      },\n      \"last_changed_at\": \"2026-12-01T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-01T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-01T03:00:00Z\",\n      \"observed_at\": \"2026-12-01T03:00:00Z\",\n      \"value\": [\n        \"v=DMARC1; p=reject; rua=mailto:*@example.co.uk\"\n      ]\n    },\n    \"dns_mx\": {\n      \"basis\": \"observed\",\n      \"earlier\": [\n        {\n          \"observed_at\": \"2026-09-01T03:00:00Z\",\n          \"value\": [\n            {\n              \"host\": \"mx.hosting-a.invalid\",\n              \"priority\": 10\n            }\n          ]\n        }\n      ],\n      \"evidence\": {\n        \"record_version\": \"obsv_e4778cac7aee1ab4a69d2541\"\n      },\n      \"last_changed_at\": \"2026-11-10T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-01T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-01T03:00:00Z\",\n      \"observed_at\": \"2026-11-10T03:00:00Z\",\n      \"value\": [\n        {\n          \"host\": \"mx1.mail-provider.invalid\",\n          \"priority\": 10\n        },\n        {\n          \"host\": \"mx2.mail-provider.invalid\",\n          \"priority\": 20\n        }\n      ]\n    },\n    \"dns_ns\": {\n      \"basis\": \"observed\",\n      \"earlier\": [\n        {\n          \"observed_at\": \"2026-09-01T03:00:00Z\",\n          \"value\": [\n            \"ns1.hosting-a.invalid\",\n            \"ns2.hosting-a.invalid\"\n          ]\n        }\n      ],\n      \"evidence\": {\n        \"record_version\": \"obsv_a605184cc3fbd4f499b8febb\"\n      },\n      \"last_changed_at\": \"2026-11-10T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-01T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-01T03:00:00Z\",\n      \"observed_at\": \"2026-11-10T03:00:00Z\",\n      \"value\": [\n        \"ns1.hosting-b.invalid\",\n        \"ns2.hosting-b.invalid\"\n      ]\n    },\n    \"https_available\": {\n      \"basis\": \"observed\",\n      \"earlier\": [],\n      \"evidence\": {\n        \"record_version\": \"obsv_ba55dd426c39514f8d04c9ad\"\n      },\n      \"last_changed_at\": \"2026-10-06T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-01T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-01T03:00:00Z\",\n      \"observed_at\": \"2026-10-06T03:00:00Z\",\n      \"value\": {\n        \"reachable\": true,\n        \"reason\": \"ok\",\n        \"status\": 200\n      }\n    },\n    \"spf_records\": {\n      \"basis\": \"observed\",\n      \"earlier\": [\n        {\n          \"observed_at\": \"2026-09-01T03:00:00Z\",\n          \"value\": [\n            \"v=spf1 include:_spf.hosting-a.invalid ~all\"\n          ]\n        }\n      ],\n      \"evidence\": {\n        \"record_version\": \"obsv_f8662e547cc0d8341b6cea3c\"\n      },\n      \"last_changed_at\": \"2026-11-10T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-01T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-01T03:00:00Z\",\n      \"observed_at\": \"2026-11-10T03:00:00Z\",\n      \"value\": [\n        \"v=spf1 include:_spf.mail-provider.invalid -all\"\n      ]\n    },\n    \"tls_certificate\": {\n      \"basis\": \"observed\",\n      \"earlier\": [\n        {\n          \"observed_at\": \"2026-10-06T03:00:00Z\",\n          \"value\": {\n            \"issuer\": \"CN=Sandbox Synthetic CA R1, O=Synthetic\",\n            \"not_after\": \"2026-12-19T23:59:59Z\",\n            \"not_before\": \"2026-09-20T00:00:00Z\",\n            \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n          }\n        }\n      ],\n      \"evidence\": {\n        \"record_version\": \"obsv_e2989edc0f66c7c52e75bd4c\"\n      },\n      \"last_changed_at\": \"2026-12-01T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-01T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-01T03:00:00Z\",\n      \"observed_at\": \"2026-12-01T03:00:00Z\",\n      \"value\": {\n        \"issuer\": \"CN=Sandbox Synthetic CA R1, O=Synthetic\",\n        \"not_after\": \"2027-02-23T23:59:59Z\",\n        \"not_before\": \"2026-11-25T00:00:00Z\",\n        \"sha256\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n      }\n    }\n  },\n  \"findings\": [],\n  \"first_observed_at\": \"2026-09-01T03:00:00Z\",\n  \"last_checked_at\": \"2026-12-01T03:00:00Z\",\n  \"last_observed_at\": \"2026-12-01T03:00:00Z\",\n  \"normalised\": false,\n  \"not_assessed\": [\n    {\n      \"item\": \"CAA\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"DNSSEC\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"Certificate verification\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"HSTS\",\n      \"reason\": \"Not recorded (this item is recorded only when present)\"\n    },\n    {\n      \"item\": \"Security headers\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"DKIM\",\n      \"reason\": \"Not collected. A DKIM key is published under a selector chosen by the sender, and Observes does not collect or guess selectors\"\n    },\n    {\n      \"item\": \"Support for deprecated TLS versions\",\n      \"reason\": \"Not collected. Observes' client refuses versions before TLS 1.2, so it cannot see whether a server still offers them\"\n    }\n  ],\n  \"not_recorded\": [\n    \"dns_a\",\n    \"dns_aaaa\",\n    \"dns_www_cname\",\n    \"dns_caa\",\n    \"dns_ds\",\n    \"spf_assessment\",\n    \"mta_sts_records\",\n    \"tls_rpt_records\",\n    \"bimi_records\",\n    \"tls_verification\",\n    \"tls_session\",\n    \"tls_validation_level\",\n    \"http_status\",\n    \"http_redirect_target\",\n    \"hsts_assessment\",\n    \"http_security_headers\"\n  ],\n  \"provenance\": {\n    \"attribution\": \"Synthetic sandbox data. Not collected by Observes.\",\n    \"environment\": \"test\",\n    \"receipt\": \"<signed receipt>\",\n    \"request_id\": \"<request id>\",\n    \"scopes\": [\n      \"batch:read\",\n      \"domain:read\",\n      \"domain_history:read\",\n      \"evidence:read\",\n      \"identity:read\",\n      \"surface:read\"\n    ],\n    \"served_at\": \"2026-12-11T12:00:00Z\",\n    \"suffix_list\": {\n      \"commit\": \"e56d8b1472585675d92eb86b4e02a140a6ef11e0\",\n      \"commit_date\": \"2026-11-16T22:30:44Z\",\n      \"upstream\": \"https://github.com/publicsuffix/list\"\n    }\n  },\n  \"requested_host\": \"example.co.uk\",\n  \"served\": true,\n  \"served_as\": \"example.co.uk\",\n  \"snapshot\": \"v93217cb3.fb23da5f11e7eac5ad1a25a540288636\",\n  \"snapshot_as_of\": \"2026-12-01T03:00:00Z\",\n  \"withdrawn\": [],\n  \"withheld\": [\n    {\n      \"field\": \"dns_txt\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    },\n    {\n      \"field\": \"http_etag\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    },\n    {\n      \"field\": \"http_technology_banners\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    },\n    {\n      \"field\": \"tls_certificate_identity\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    }\n  ]\n}",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "sandbox (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "example.co.uk"
+              ],
+              "raw": "{{baseUrl}}/v1/domains/example.co.uk"
+            }
+          },
+          "status": "200"
+        },
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"error\": \"invalid_key\",\n  \"request_id\": \"<request id>\"\n}",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "no_key (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "ashgrove-synthetic.co.uk"
+              ],
+              "raw": "{{baseUrl}}/v1/domains/ashgrove-synthetic.co.uk"
+            }
+          },
+          "status": "401"
+        },
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"error\": \"invalid_domain\",\n  \"reason\": \"not_public_registrable\",\n  \"request_id\": \"<request id>\"\n}",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "invalid_domain (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "localhost"
+              ],
+              "raw": "{{baseUrl}}/v1/domains/localhost"
+            }
+          },
+          "status": "400"
+        },
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"detail\": \"A zoned ISO 8601 instant no later than now, such as 2026-12-01T10:00:00Z.\",\n  \"error\": \"invalid_parameter\",\n  \"parameter\": \"observed_until\",\n  \"request_id\": \"<request id>\"\n}",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "invalid_parameter (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "ashgrove-synthetic.co.uk"
+              ],
+              "query": [
+                {
+                  "key": "observed_until",
+                  "value": "yesterday"
+                }
+              ],
+              "raw": "{{baseUrl}}/v1/domains/ashgrove-synthetic.co.uk?observed_until=yesterday"
+            }
+          },
+          "status": "400"
+        },
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"detail\": \"This route takes observed_until, snapshot, and no other parameter.\",\n  \"error\": \"unsupported_parameter\",\n  \"parameters\": [\n    \"fields\"\n  ],\n  \"request_id\": \"<request id>\"\n}",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "unsupported_parameter (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "ashgrove-synthetic.co.uk"
+              ],
+              "query": [
+                {
+                  "key": "fields",
+                  "value": "dns_ns"
+                }
+              ],
+              "raw": "{{baseUrl}}/v1/domains/ashgrove-synthetic.co.uk?fields=dns_ns"
+            }
+          },
+          "status": "400"
+        },
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"detail\": \"Observes answers about identifiers you supply; it has no listing.\",\n  \"error\": \"pagination_not_supported\",\n  \"parameters\": [\n    \"page\"\n  ],\n  \"request_id\": \"<request id>\"\n}",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "no_paging (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "ashgrove-synthetic.co.uk"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "2"
+                }
+              ],
+              "raw": "{{baseUrl}}/v1/domains/ashgrove-synthetic.co.uk?page=2"
+            }
+          },
+          "status": "400"
+        }
+      ]
+    },
+    {
+      "name": "The latest facts for a domain given in any form",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\n  \"domain\": \"https://www.ashgrove-synthetic.co.uk/contact\"\n}"
+        },
+        "description": "The same answer as `GET /v1/domains/{domain}`, for a domain given as a URL, an email-style host or any form a path cannot carry.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "domains",
+            "lookup"
+          ],
+          "raw": "{{baseUrl}}/v1/domains/lookup"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"billing\": {\n    \"charge\": \"repeat_read\",\n    \"domain_id\": \"domain:ashgrove-synthetic.co.uk\"\n  },\n  \"collection\": {\n    \"certificate_logged\": \"not_held\",\n    \"certificate_served\": {\n      \"failures\": \"not_recorded\",\n      \"last_checked_at\": \"not_recorded\",\n      \"last_confirmed_at\": \"not_recorded\"\n    },\n    \"dns\": {\n      \"failures\": 0,\n      \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T03:00:00Z\"\n    },\n    \"registry\": \"not_held\",\n    \"website\": {\n      \"failures\": \"not_recorded\",\n      \"last_checked_at\": \"not_recorded\",\n      \"last_confirmed_at\": \"not_recorded\"\n    }\n  },\n  \"domain\": \"ashgrove-synthetic.co.uk\",\n  \"failed_checks\": [],\n  \"fields\": {\n    \"dns_mx\": {\n      \"basis\": \"observed\",\n      \"earlier\": [],\n      \"evidence\": {\n        \"record_version\": \"obsv_4bcd1f6091bab08d7408fffe\"\n      },\n      \"last_changed_at\": \"2026-11-09T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T03:00:00Z\",\n      \"observed_at\": \"2026-11-09T03:00:00Z\",\n      \"value\": [\n        {\n          \"host\": \"mx.hosting-a.invalid\",\n          \"priority\": 10\n        }\n      ]\n    },\n    \"dns_ns\": {\n      \"basis\": \"observed\",\n      \"earlier\": [\n        {\n          \"observed_at\": \"2026-11-09T03:00:00Z\",\n          \"value\": [\n            \"ns1.hosting-a.invalid\",\n            \"ns2.hosting-a.invalid\"\n          ]\n        }\n      ],\n      \"evidence\": {\n        \"record_version\": \"obsv_aa9fe2447f725f1fadc3d71e\"\n      },\n      \"last_changed_at\": \"2026-11-23T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T03:00:00Z\",\n      \"observed_at\": \"2026-11-23T03:00:00Z\",\n      \"value\": [\n        \"ns1.hosting-b.invalid\",\n        \"ns2.hosting-b.invalid\"\n      ]\n    },\n    \"spf_records\": {\n      \"basis\": \"observed\",\n      \"earlier\": [],\n      \"evidence\": {\n        \"record_version\": \"obsv_ed94ca560241ce898d6ecf4e\"\n      },\n      \"last_changed_at\": \"2026-11-09T03:00:00Z\",\n      \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T03:00:00Z\",\n      \"observed_at\": \"2026-11-09T03:00:00Z\",\n      \"value\": [\n        \"v=spf1 include:_spf.hosting-a.invalid -all\"\n      ]\n    }\n  },\n  \"findings\": [],\n  \"first_observed_at\": \"2026-11-09T03:00:00Z\",\n  \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n  \"last_observed_at\": \"2026-11-23T03:00:00Z\",\n  \"normalised\": true,\n  \"not_assessed\": [\n    {\n      \"item\": \"CAA\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"DNSSEC\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"DMARC\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"Certificate verification\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"Certificate expiry\",\n      \"reason\": \"Not recorded (this item is recorded only when present)\"\n    },\n    {\n      \"item\": \"HTTPS\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"HSTS\",\n      \"reason\": \"Not recorded (this item is recorded only when present)\"\n    },\n    {\n      \"item\": \"Security headers\",\n      \"reason\": \"Not recorded\"\n    },\n    {\n      \"item\": \"DKIM\",\n      \"reason\": \"Not collected. A DKIM key is published under a selector chosen by the sender, and Observes does not collect or guess selectors\"\n    },\n    {\n      \"item\": \"Support for deprecated TLS versions\",\n      \"reason\": \"Not collected. Observes' client refuses versions before TLS 1.2, so it cannot see whether a server still offers them\"\n    }\n  ],\n  \"not_recorded\": [\n    \"dns_a\",\n    \"dns_aaaa\",\n    \"dns_www_cname\",\n    \"dns_caa\",\n    \"dns_ds\",\n    \"spf_assessment\",\n    \"dmarc_records\",\n    \"dmarc_assessment\",\n    \"mta_sts_records\",\n    \"tls_rpt_records\",\n    \"bimi_records\",\n    \"tls_certificate\",\n    \"tls_verification\",\n    \"tls_session\",\n    \"tls_validation_level\",\n    \"https_available\",\n    \"http_status\",\n    \"http_redirect_target\",\n    \"hsts_assessment\",\n    \"http_security_headers\"\n  ],\n  \"provenance\": {\n    \"attribution\": \"Collected by Observes.\",\n    \"environment\": \"live\",\n    \"receipt\": \"<signed receipt>\",\n    \"request_id\": \"<request id>\",\n    \"scopes\": [\n      \"batch:read\",\n      \"domain:read\",\n      \"domain_history:read\",\n      \"evidence:read\",\n      \"identity:read\",\n      \"surface:read\"\n    ],\n    \"served_at\": \"2026-12-11T12:00:00Z\",\n    \"suffix_list\": {\n      \"commit\": \"e56d8b1472585675d92eb86b4e02a140a6ef11e0\",\n      \"commit_date\": \"2026-11-16T22:30:44Z\",\n      \"upstream\": \"https://github.com/publicsuffix/list\"\n    }\n  },\n  \"requested_host\": \"www.ashgrove-synthetic.co.uk\",\n  \"served\": true,\n  \"served_as\": \"ashgrove-synthetic.co.uk\",\n  \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n  \"snapshot_as_of\": \"2026-12-07T04:00:00Z\",\n  \"withdrawn\": [],\n  \"withheld\": [\n    {\n      \"field\": \"dns_txt\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    },\n    {\n      \"field\": \"http_etag\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    },\n    {\n      \"field\": \"http_technology_banners\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    },\n    {\n      \"field\": \"tls_certificate_identity\",\n      \"reason\": \"Observes collects this field and does not serve it.\"\n    }\n  ]\n}",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "lookup (synthetic)",
+          "originalRequest": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"domain\": \"https://www.ashgrove-synthetic.co.uk/contact\"\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "lookup"
+              ],
+              "raw": "{{baseUrl}}/v1/domains/lookup"
+            }
+          },
+          "status": "200"
+        }
+      ]
+    },
+    {
+      "name": "One field's history for a domain",
+      "request": {
+        "description": "One field's history for a domain",
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "domains",
+            "{{domain}}",
+            "history"
+          ],
+          "query": [
+            {
+              "description": "One served field name. On `/history` it is required, except with `cursor`, which carries it. On `/changes` it is optional and narrows the answer to that field's changes.",
+              "disabled": true,
+              "key": "field",
+              "value": ""
+            },
+            {
+              "description": "The window's start (zoned ISO 8601).",
+              "disabled": true,
+              "key": "since",
+              "value": ""
+            },
+            {
+              "description": "The window's end (zoned ISO 8601, no later than now).",
+              "disabled": true,
+              "key": "until",
+              "value": ""
+            },
+            {
+              "description": "Replay the answer at an earlier public snapshot, exactly as an earlier answer gave it. Kept for 24 months after it is superseded. Needs `domain_history:read`.",
+              "disabled": true,
+              "key": "snapshot",
+              "value": ""
+            },
+            {
+              "description": "Continues one truncated history or changes answer: the `next_cursor` that answer gave, sent alone (any other parameter beside it is refused). It is bound to this domain, this route, your account, the kind of key (live or test) and the snapshot of the first answer, and every page is read at that snapshot. On any other route a cursor is refused as pagination.",
+              "disabled": true,
+              "key": "cursor",
+              "value": ""
+            }
+          ],
+          "raw": "{{baseUrl}}/v1/domains/{{domain}}/history"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"basis\": \"observed\",\n  \"billing\": {\n    \"charge\": \"repeat_read\",\n    \"domain_id\": \"domain:ashgrove-synthetic.co.uk\"\n  },\n  \"domain\": \"ashgrove-synthetic.co.uk\",\n  \"field\": \"dns_ns\",\n  \"history\": [\n    {\n      \"observed_at\": \"2026-11-09T03:00:00Z\",\n      \"value\": [\n        \"ns1.hosting-a.invalid\",\n        \"ns2.hosting-a.invalid\"\n      ]\n    },\n    {\n      \"observed_at\": \"2026-11-23T03:00:00Z\",\n      \"value\": [\n        \"ns1.hosting-b.invalid\",\n        \"ns2.hosting-b.invalid\"\n      ]\n    }\n  ],\n  \"next_cursor\": null,\n  \"normalised\": false,\n  \"provenance\": {\n    \"attribution\": \"Collected by Observes.\",\n    \"environment\": \"live\",\n    \"receipt\": \"<signed receipt>\",\n    \"request_id\": \"<request id>\",\n    \"scopes\": [\n      \"batch:read\",\n      \"domain:read\",\n      \"domain_history:read\",\n      \"evidence:read\",\n      \"identity:read\",\n      \"surface:read\"\n    ],\n    \"served_at\": \"2026-12-11T12:00:00Z\",\n    \"suffix_list\": {\n      \"commit\": \"e56d8b1472585675d92eb86b4e02a140a6ef11e0\",\n      \"commit_date\": \"2026-11-16T22:30:44Z\",\n      \"upstream\": \"https://github.com/publicsuffix/list\"\n    }\n  },\n  \"requested_host\": \"ashgrove-synthetic.co.uk\",\n  \"served\": true,\n  \"served_as\": \"ashgrove-synthetic.co.uk\",\n  \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n  \"snapshot_as_of\": \"2026-12-07T04:00:00Z\",\n  \"truncated\": false,\n  \"withdrawn\": []\n}",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "history (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "ashgrove-synthetic.co.uk",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "field",
+                  "value": "dns_ns"
+                }
+              ],
+              "raw": "{{baseUrl}}/v1/domains/ashgrove-synthetic.co.uk/history?field=dns_ns"
+            }
+          },
+          "status": "200"
+        }
+      ]
+    },
+    {
+      "name": "Every change to a domain's served fields",
+      "request": {
+        "description": "Every change to a domain's served fields",
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "domains",
+            "{{domain}}",
+            "changes"
+          ],
+          "query": [
+            {
+              "description": "One served field name. On `/history` it is required, except with `cursor`, which carries it. On `/changes` it is optional and narrows the answer to that field's changes.",
+              "disabled": true,
+              "key": "field",
+              "value": ""
+            },
+            {
+              "description": "The window's start (zoned ISO 8601).",
+              "disabled": true,
+              "key": "since",
+              "value": ""
+            },
+            {
+              "description": "The window's end (zoned ISO 8601, no later than now).",
+              "disabled": true,
+              "key": "until",
+              "value": ""
+            },
+            {
+              "description": "Replay the answer at an earlier public snapshot, exactly as an earlier answer gave it. Kept for 24 months after it is superseded. Needs `domain_history:read`.",
+              "disabled": true,
+              "key": "snapshot",
+              "value": ""
+            },
+            {
+              "description": "Continues one truncated history or changes answer: the `next_cursor` that answer gave, sent alone (any other parameter beside it is refused). It is bound to this domain, this route, your account, the kind of key (live or test) and the snapshot of the first answer, and every page is read at that snapshot. On any other route a cursor is refused as pagination.",
+              "disabled": true,
+              "key": "cursor",
+              "value": ""
+            }
+          ],
+          "raw": "{{baseUrl}}/v1/domains/{{domain}}/changes"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"billing\": {\n    \"charge\": \"repeat_read\",\n    \"domain_id\": \"domain:ashgrove-synthetic.co.uk\"\n  },\n  \"changes\": [\n    {\n      \"acceptance\": null,\n      \"changed_after\": null,\n      \"classification\": \"not_classified\",\n      \"field\": \"dns_ns\",\n      \"from\": [\n        \"ns1.hosting-a.invalid\",\n        \"ns2.hosting-a.invalid\"\n      ],\n      \"kind\": null,\n      \"observed_at\": \"2026-11-23T03:00:00Z\",\n      \"reason\": null,\n      \"to\": [\n        \"ns1.hosting-b.invalid\",\n        \"ns2.hosting-b.invalid\"\n      ]\n    }\n  ],\n  \"detector\": null,\n  \"domain\": \"ashgrove-synthetic.co.uk\",\n  \"field\": null,\n  \"next_cursor\": null,\n  \"normalised\": false,\n  \"provenance\": {\n    \"attribution\": \"Collected by Observes.\",\n    \"environment\": \"live\",\n    \"receipt\": \"<signed receipt>\",\n    \"request_id\": \"<request id>\",\n    \"scopes\": [\n      \"batch:read\",\n      \"domain:read\",\n      \"domain_history:read\",\n      \"evidence:read\",\n      \"identity:read\",\n      \"surface:read\"\n    ],\n    \"served_at\": \"2026-12-11T12:00:00Z\",\n    \"suffix_list\": {\n      \"commit\": \"e56d8b1472585675d92eb86b4e02a140a6ef11e0\",\n      \"commit_date\": \"2026-11-16T22:30:44Z\",\n      \"upstream\": \"https://github.com/publicsuffix/list\"\n    }\n  },\n  \"requested_host\": \"ashgrove-synthetic.co.uk\",\n  \"served\": true,\n  \"served_as\": \"ashgrove-synthetic.co.uk\",\n  \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n  \"snapshot_as_of\": \"2026-12-07T04:00:00Z\",\n  \"truncated\": false\n}",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "changes (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "ashgrove-synthetic.co.uk",
+                "changes"
+              ],
+              "raw": "{{baseUrl}}/v1/domains/ashgrove-synthetic.co.uk/changes"
+            }
+          },
+          "status": "200"
+        }
+      ]
+    },
+    {
+      "name": "Version evidence for a domain against one public advisory (potential exposure only)",
+      "request": {
+        "description": "Needs `exposure:read` as well as `domain:read`. `exposure:read` is granted to a named account by the operator; no plan carries it and it cannot be self-served. The answer states what version evidence was recorded and how it sits against the advisory's published ranges. It never states that a host is vulnerable.",
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "domains",
+            "{{domain}}",
+            "exposure"
+          ],
+          "query": [
+            {
+              "description": "The id of a public advisory this service holds: a CVE id (CVE-2026-12345) or a GHSA id.",
+              "disabled": true,
+              "key": "advisory",
+              "value": ""
+            },
+            {
+              "description": "Replay the answer at an earlier public snapshot, exactly as an earlier answer gave it. Kept for 24 months after it is superseded. Needs `domain_history:read`.",
+              "disabled": true,
+              "key": "snapshot",
+              "value": ""
+            }
+          ],
+          "raw": "{{baseUrl}}/v1/domains/{{domain}}/exposure"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"advisory\": {\n    \"aliases\": [],\n    \"id\": \"CVE-2026-90001\",\n    \"modified\": null,\n    \"published\": \"2026-12-01T12:00:00Z\",\n    \"revision\": {\n      \"digest\": \"sha256:b797fb7b2dc0a6aa\",\n      \"loaded_at\": null\n    },\n    \"source\": \"synthetic-demo\",\n    \"source_label\": null,\n    \"source_notice\": null,\n    \"withdrawn_at\": null\n  },\n  \"billing\": {\n    \"charge\": \"new_unit\",\n    \"domain_id\": \"domain:ashgrove-synthetic.co.uk\"\n  },\n  \"caveat\": \"A shown version is evidence that a version string was shown. It is not the patched state of the host: fixes are often applied without changing the version shown. This is a potential exposure only.\",\n  \"current\": [\n    {\n      \"basis\": \"declared\",\n      \"confidence\": \"high\",\n      \"failed_checks\": null,\n      \"last_checked_at\": \"2026-12-07T02:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T02:00:00Z\",\n      \"marker_source\": \"header:server\",\n      \"observed_at\": \"2026-11-09T02:00:00Z\",\n      \"product\": \"nginx\",\n      \"reading_complete\": true,\n      \"shown_since\": \"2026-11-09T02:00:00Z\",\n      \"state\": \"potentially_affected\",\n      \"version_shown\": \"1.24.0\"\n    }\n  ],\n  \"domain\": \"ashgrove-synthetic.co.uk\",\n  \"evidence_recorded\": true,\n  \"intervals\": [\n    {\n      \"basis\": \"declared\",\n      \"ended\": null,\n      \"first_observed_in_range\": \"2026-11-09T02:00:00Z\",\n      \"last_observed_in_range\": \"2026-12-07T02:00:00Z\",\n      \"product\": \"nginx\",\n      \"readings_in_range\": 5,\n      \"versions_shown\": [\n        \"1.24.0\"\n      ]\n    }\n  ],\n  \"normalised\": false,\n  \"provenance\": {\n    \"attribution\": \"Collected by Observes.\",\n    \"environment\": \"live\",\n    \"receipt\": \"<signed receipt>\",\n    \"request_id\": \"<request id>\",\n    \"scopes\": [\n      \"batch:read\",\n      \"domain:read\",\n      \"domain_history:read\",\n      \"evidence:read\",\n      \"exposure:read\",\n      \"identity:read\",\n      \"surface:read\"\n    ],\n    \"served_at\": \"2026-12-11T12:00:00Z\",\n    \"suffix_list\": {\n      \"commit\": \"e56d8b1472585675d92eb86b4e02a140a6ef11e0\",\n      \"commit_date\": \"2026-11-16T22:30:44Z\",\n      \"upstream\": \"https://github.com/publicsuffix/list\"\n    }\n  },\n  \"readings\": [\n    {\n      \"basis\": \"declared\",\n      \"failed_checks\": null,\n      \"last_checked_at\": \"2026-12-07T02:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T02:00:00Z\",\n      \"observed_at\": \"2026-11-09T02:00:00Z\",\n      \"reading_complete\": true,\n      \"shown_since\": \"2026-11-09T02:00:00Z\"\n    }\n  ],\n  \"requested_host\": \"ashgrove-synthetic.co.uk\",\n  \"rules_version\": \"exposure-rules/4\",\n  \"served\": true,\n  \"served_as\": \"ashgrove-synthetic.co.uk\",\n  \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n  \"snapshot_as_of\": \"2026-12-07T04:00:00Z\",\n  \"stale_after_days\": 21,\n  \"statements\": [\n    {\n      \"advisory_preconditions\": \"not_assessed\",\n      \"advisory_relation\": \"potentially_affected\",\n      \"basis\": \"declared\",\n      \"caveat\": \"A shown version is evidence that a version string was shown. It is not the patched state of the host: fixes are often applied without changing the version shown. This is a potential exposure only.\",\n      \"change\": \"unchanged\",\n      \"change_acceptance\": \"unaccepted\",\n      \"change_wording\": \"change not yet validated\",\n      \"confidence\": \"high\",\n      \"evidence_basis\": \"declared\",\n      \"product\": \"nginx\",\n      \"reading_incomplete\": false,\n      \"reading_quality\": \"fresh\",\n      \"searched_not_found\": false,\n      \"unit\": \"domain\",\n      \"version_shown\": \"1.24.0\"\n    },\n    {\n      \"advisory_preconditions\": \"not_assessed\",\n      \"advisory_relation\": null,\n      \"basis\": \"inferred\",\n      \"caveat\": \"A shown version is evidence that a version string was shown. It is not the patched state of the host: fixes are often applied without changing the version shown. This is a potential exposure only.\",\n      \"change\": null,\n      \"change_acceptance\": \"unaccepted\",\n      \"change_wording\": null,\n      \"confidence\": null,\n      \"evidence_basis\": null,\n      \"product\": \"nginx\",\n      \"reading_incomplete\": false,\n      \"reading_quality\": \"not_recorded\",\n      \"searched_not_found\": false,\n      \"unit\": \"domain\",\n      \"version_shown\": null\n    }\n  ],\n  \"vocab_version\": \"evidence-vocab/3\",\n  \"withdrawn\": []\n}",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "exposure_potential (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "ashgrove-synthetic.co.uk",
+                "exposure"
+              ],
+              "query": [
+                {
+                  "key": "advisory",
+                  "value": "CVE-2026-90001"
+                }
+              ],
+              "raw": "{{baseUrl}}/v1/domains/ashgrove-synthetic.co.uk/exposure?advisory=CVE-2026-90001"
+            }
+          },
+          "status": "200"
+        },
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"advisory\": {\n    \"aliases\": [],\n    \"id\": \"CVE-2026-90001\",\n    \"modified\": null,\n    \"published\": \"2026-12-01T12:00:00Z\",\n    \"revision\": {\n      \"digest\": \"sha256:b797fb7b2dc0a6aa\",\n      \"loaded_at\": null\n    },\n    \"source\": \"synthetic-demo\",\n    \"source_label\": null,\n    \"source_notice\": null,\n    \"withdrawn_at\": null\n  },\n  \"billing\": {\n    \"charge\": \"new_unit\",\n    \"domain_id\": \"domain:birchfield-synthetic.co.uk\"\n  },\n  \"caveat\": \"A shown version is evidence that a version string was shown. It is not the patched state of the host: fixes are often applied without changing the version shown. This is a potential exposure only.\",\n  \"current\": [\n    {\n      \"basis\": \"declared\",\n      \"confidence\": \"high\",\n      \"failed_checks\": null,\n      \"last_checked_at\": \"2026-12-07T02:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T02:00:00Z\",\n      \"marker_source\": \"header:server\",\n      \"observed_at\": \"2026-12-07T02:00:00Z\",\n      \"product\": \"nginx\",\n      \"reading_complete\": true,\n      \"shown_since\": \"2026-12-07T02:00:00Z\",\n      \"state\": \"outside_affected_range\",\n      \"version_shown\": \"1.26.3\"\n    }\n  ],\n  \"domain\": \"birchfield-synthetic.co.uk\",\n  \"evidence_recorded\": true,\n  \"intervals\": [\n    {\n      \"basis\": \"declared\",\n      \"ended\": {\n        \"observed_at\": \"2026-12-07T02:00:00Z\",\n        \"signal\": \"version_outside_range\",\n        \"version_shown\": \"1.26.3\"\n      },\n      \"first_observed_in_range\": \"2026-11-09T02:00:00Z\",\n      \"last_observed_in_range\": \"2026-11-30T02:00:00Z\",\n      \"product\": \"nginx\",\n      \"readings_in_range\": 4,\n      \"versions_shown\": [\n        \"1.24.0\"\n      ]\n    }\n  ],\n  \"normalised\": false,\n  \"provenance\": {\n    \"attribution\": \"Collected by Observes.\",\n    \"environment\": \"live\",\n    \"receipt\": \"<signed receipt>\",\n    \"request_id\": \"<request id>\",\n    \"scopes\": [\n      \"batch:read\",\n      \"domain:read\",\n      \"domain_history:read\",\n      \"evidence:read\",\n      \"exposure:read\",\n      \"identity:read\",\n      \"surface:read\"\n    ],\n    \"served_at\": \"2026-12-11T12:00:00Z\",\n    \"suffix_list\": {\n      \"commit\": \"e56d8b1472585675d92eb86b4e02a140a6ef11e0\",\n      \"commit_date\": \"2026-11-16T22:30:44Z\",\n      \"upstream\": \"https://github.com/publicsuffix/list\"\n    }\n  },\n  \"readings\": [\n    {\n      \"basis\": \"declared\",\n      \"failed_checks\": null,\n      \"last_checked_at\": \"2026-12-07T02:00:00Z\",\n      \"last_confirmed_at\": \"2026-12-07T02:00:00Z\",\n      \"observed_at\": \"2026-12-07T02:00:00Z\",\n      \"reading_complete\": true,\n      \"shown_since\": \"2026-12-07T02:00:00Z\"\n    }\n  ],\n  \"requested_host\": \"birchfield-synthetic.co.uk\",\n  \"rules_version\": \"exposure-rules/4\",\n  \"served\": true,\n  \"served_as\": \"birchfield-synthetic.co.uk\",\n  \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n  \"snapshot_as_of\": \"2026-12-07T04:00:00Z\",\n  \"stale_after_days\": 21,\n  \"statements\": [\n    {\n      \"advisory_preconditions\": \"not_assessed\",\n      \"advisory_relation\": \"outside_affected_range\",\n      \"basis\": \"declared\",\n      \"caveat\": \"A shown version is evidence that a version string was shown. It is not the patched state of the host: fixes are often applied without changing the version shown. This is a potential exposure only.\",\n      \"change\": \"version_outside_range\",\n      \"change_acceptance\": \"unaccepted\",\n      \"change_wording\": \"change not yet validated\",\n      \"confidence\": \"high\",\n      \"evidence_basis\": \"declared\",\n      \"product\": \"nginx\",\n      \"reading_incomplete\": false,\n      \"reading_quality\": \"fresh\",\n      \"searched_not_found\": false,\n      \"unit\": \"domain\",\n      \"version_shown\": \"1.26.3\"\n    },\n    {\n      \"advisory_preconditions\": \"not_assessed\",\n      \"advisory_relation\": null,\n      \"basis\": \"inferred\",\n      \"caveat\": \"A shown version is evidence that a version string was shown. It is not the patched state of the host: fixes are often applied without changing the version shown. This is a potential exposure only.\",\n      \"change\": null,\n      \"change_acceptance\": \"unaccepted\",\n      \"change_wording\": null,\n      \"confidence\": null,\n      \"evidence_basis\": null,\n      \"product\": \"nginx\",\n      \"reading_incomplete\": false,\n      \"reading_quality\": \"not_recorded\",\n      \"searched_not_found\": false,\n      \"unit\": \"domain\",\n      \"version_shown\": null\n    }\n  ],\n  \"vocab_version\": \"evidence-vocab/3\",\n  \"withdrawn\": []\n}",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "exposure_signal (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "birchfield-synthetic.co.uk",
+                "exposure"
+              ],
+              "query": [
+                {
+                  "key": "advisory",
+                  "value": "CVE-2026-90001"
+                }
+              ],
+              "raw": "{{baseUrl}}/v1/domains/birchfield-synthetic.co.uk/exposure?advisory=CVE-2026-90001"
+            }
+          },
+          "status": "200"
+        },
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"advisory\": {\n    \"aliases\": [],\n    \"id\": \"CVE-2026-90001\",\n    \"modified\": null,\n    \"published\": \"2026-12-01T12:00:00Z\",\n    \"revision\": {\n      \"digest\": \"sha256:b797fb7b2dc0a6aa\",\n      \"loaded_at\": null\n    },\n    \"source\": \"synthetic-demo\",\n    \"source_label\": null,\n    \"source_notice\": null,\n    \"withdrawn_at\": null\n  },\n  \"billing\": {\n    \"charge\": \"unbilled\",\n    \"domain_id\": \"domain:larchmont-synthetic.co.uk\"\n  },\n  \"caveat\": \"A shown version is evidence that a version string was shown. It is not the patched state of the host: fixes are often applied without changing the version shown. This is a potential exposure only.\",\n  \"current\": [],\n  \"domain\": \"larchmont-synthetic.co.uk\",\n  \"evidence_recorded\": false,\n  \"intervals\": [],\n  \"normalised\": false,\n  \"provenance\": {\n    \"attribution\": \"Collected by Observes.\",\n    \"environment\": \"live\",\n    \"receipt\": \"<signed receipt>\",\n    \"request_id\": \"<request id>\",\n    \"scopes\": [\n      \"batch:read\",\n      \"domain:read\",\n      \"domain_history:read\",\n      \"evidence:read\",\n      \"exposure:read\",\n      \"identity:read\",\n      \"surface:read\"\n    ],\n    \"served_at\": \"2026-12-11T12:00:00Z\",\n    \"suffix_list\": {\n      \"commit\": \"e56d8b1472585675d92eb86b4e02a140a6ef11e0\",\n      \"commit_date\": \"2026-11-16T22:30:44Z\",\n      \"upstream\": \"https://github.com/publicsuffix/list\"\n    }\n  },\n  \"readings\": [],\n  \"requested_host\": \"larchmont-synthetic.co.uk\",\n  \"rules_version\": \"exposure-rules/4\",\n  \"served\": true,\n  \"served_as\": \"larchmont-synthetic.co.uk\",\n  \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n  \"snapshot_as_of\": \"2026-12-07T04:00:00Z\",\n  \"stale_after_days\": 21,\n  \"statements\": [\n    {\n      \"advisory_preconditions\": \"not_assessed\",\n      \"advisory_relation\": null,\n      \"basis\": \"declared\",\n      \"caveat\": \"A shown version is evidence that a version string was shown. It is not the patched state of the host: fixes are often applied without changing the version shown. This is a potential exposure only.\",\n      \"change\": null,\n      \"change_acceptance\": \"unaccepted\",\n      \"change_wording\": null,\n      \"confidence\": null,\n      \"evidence_basis\": null,\n      \"product\": \"nginx\",\n      \"reading_incomplete\": false,\n      \"reading_quality\": \"not_recorded\",\n      \"searched_not_found\": false,\n      \"unit\": \"domain\",\n      \"version_shown\": null\n    },\n    {\n      \"advisory_preconditions\": \"not_assessed\",\n      \"advisory_relation\": null,\n      \"basis\": \"inferred\",\n      \"caveat\": \"A shown version is evidence that a version string was shown. It is not the patched state of the host: fixes are often applied without changing the version shown. This is a potential exposure only.\",\n      \"change\": null,\n      \"change_acceptance\": \"unaccepted\",\n      \"change_wording\": null,\n      \"confidence\": null,\n      \"evidence_basis\": null,\n      \"product\": \"nginx\",\n      \"reading_incomplete\": false,\n      \"reading_quality\": \"not_recorded\",\n      \"searched_not_found\": false,\n      \"unit\": \"domain\",\n      \"version_shown\": null\n    }\n  ],\n  \"vocab_version\": \"evidence-vocab/3\",\n  \"withdrawn\": [\n    {\n      \"basis\": \"declared\",\n      \"kind\": \"invalidated\",\n      \"observed_at\": \"2026-11-09T02:00:00Z\",\n      \"why\": \"recorded_wrongly\"\n    }\n  ]\n}",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "exposure_withdrawn (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "larchmont-synthetic.co.uk",
+                "exposure"
+              ],
+              "query": [
+                {
+                  "key": "advisory",
+                  "value": "CVE-2026-90001"
+                }
+              ],
+              "raw": "{{baseUrl}}/v1/domains/larchmont-synthetic.co.uk/exposure?advisory=CVE-2026-90001"
+            }
+          },
+          "status": "200"
+        },
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"billing\": {\n    \"charge\": \"new_unit\",\n    \"domain_id\": \"domain:quarrybank-synthetic.co.uk\"\n  },\n  \"domain\": \"quarrybank-synthetic.co.uk\",\n  \"normalised\": false,\n  \"provenance\": {\n    \"attribution\": \"Collected by Observes.\",\n    \"environment\": \"live\",\n    \"receipt\": \"<signed receipt>\",\n    \"request_id\": \"<request id>\",\n    \"scopes\": [\n      \"batch:read\",\n      \"domain:read\",\n      \"domain_history:read\",\n      \"evidence:read\",\n      \"exposure:read\",\n      \"identity:read\",\n      \"surface:read\"\n    ],\n    \"served_at\": \"2026-12-11T12:00:00Z\",\n    \"suffix_list\": {\n      \"commit\": \"e56d8b1472585675d92eb86b4e02a140a6ef11e0\",\n      \"commit_date\": \"2026-11-16T22:30:44Z\",\n      \"upstream\": \"https://github.com/publicsuffix/list\"\n    }\n  },\n  \"requested_host\": \"quarrybank-synthetic.co.uk\",\n  \"served\": false,\n  \"served_as\": \"quarrybank-synthetic.co.uk\",\n  \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n  \"snapshot_as_of\": \"2026-12-07T04:00:00Z\"\n}",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "exposure_no_evidence (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "quarrybank-synthetic.co.uk",
+                "exposure"
+              ],
+              "query": [
+                {
+                  "key": "advisory",
+                  "value": "CVE-2026-90001"
+                }
+              ],
+              "raw": "{{baseUrl}}/v1/domains/quarrybank-synthetic.co.uk/exposure?advisory=CVE-2026-90001"
+            }
+          },
+          "status": "200"
+        },
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"error\": \"insufficient_scope\",\n  \"request_id\": \"<request id>\",\n  \"scope\": \"exposure:read\"\n}",
+          "code": 403,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "exposure_without_scope (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "ashgrove-synthetic.co.uk",
+                "exposure"
+              ],
+              "query": [
+                {
+                  "key": "advisory",
+                  "value": "CVE-2026-90001"
+                }
+              ],
+              "raw": "{{baseUrl}}/v1/domains/ashgrove-synthetic.co.uk/exposure?advisory=CVE-2026-90001"
+            }
+          },
+          "status": "403"
+        },
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"detail\": \"Observes holds no advisory record with this id.\",\n  \"error\": \"advisory_not_held\",\n  \"parameter\": \"advisory\",\n  \"request_id\": \"<request id>\"\n}",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "exposure_advisory_not_held (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "ashgrove-synthetic.co.uk",
+                "exposure"
+              ],
+              "query": [
+                {
+                  "key": "advisory",
+                  "value": "CVE-2026-99999"
+                }
+              ],
+              "raw": "{{baseUrl}}/v1/domains/ashgrove-synthetic.co.uk/exposure?advisory=CVE-2026-99999"
+            }
+          },
+          "status": "404"
+        }
+      ]
+    },
+    {
+      "name": "The latest facts for many domains at one snapshot",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\n  \"items\": [\n    {\n      \"domain\": \"ashgrove-synthetic.co.uk\"\n    },\n    {\n      \"domain\": \"birchfield-synthetic.co.uk\"\n    },\n    {\n      \"domain\": \"not a domain\"\n    }\n  ]\n}"
+        },
+        "description": "Up to your plan's `batch_max_rows` rows. Each row costs one rate-limit token and, for a domain new this period, one unit. Rows past the allowance are answered `quota_exceeded` and are not read.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "domains",
+            "batch"
+          ],
+          "raw": "{{baseUrl}}/v1/domains/batch"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"counts\": {\n    \"busy\": 0,\n    \"not_served\": 0,\n    \"quota_exceeded\": 0,\n    \"rejected\": 1,\n    \"served\": 2,\n    \"submitted\": 3,\n    \"unique_domains\": 2\n  },\n  \"provenance\": {\n    \"attribution\": \"Collected by Observes.\",\n    \"environment\": \"live\",\n    \"receipt\": \"<signed receipt>\",\n    \"request_id\": \"<request id>\",\n    \"scopes\": [\n      \"batch:read\",\n      \"domain:read\",\n      \"domain_history:read\",\n      \"evidence:read\",\n      \"identity:read\",\n      \"surface:read\"\n    ],\n    \"served_at\": \"2026-12-11T12:00:00Z\",\n    \"suffix_list\": {\n      \"commit\": \"e56d8b1472585675d92eb86b4e02a140a6ef11e0\",\n      \"commit_date\": \"2026-11-16T22:30:44Z\",\n      \"upstream\": \"https://github.com/publicsuffix/list\"\n    }\n  },\n  \"results\": [\n    {\n      \"answer\": {\n        \"collection\": {\n          \"certificate_logged\": \"not_held\",\n          \"certificate_served\": {\n            \"failures\": \"not_recorded\",\n            \"last_checked_at\": \"not_recorded\",\n            \"last_confirmed_at\": \"not_recorded\"\n          },\n          \"dns\": {\n            \"failures\": 0,\n            \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n            \"last_confirmed_at\": \"2026-12-07T03:00:00Z\"\n          },\n          \"registry\": \"not_held\",\n          \"website\": {\n            \"failures\": \"not_recorded\",\n            \"last_checked_at\": \"not_recorded\",\n            \"last_confirmed_at\": \"not_recorded\"\n          }\n        },\n        \"domain\": \"ashgrove-synthetic.co.uk\",\n        \"failed_checks\": [],\n        \"fields\": {\n          \"dns_mx\": {\n            \"basis\": \"observed\",\n            \"earlier\": [],\n            \"evidence\": {\n              \"record_version\": \"obsv_4bcd1f6091bab08d7408fffe\"\n            },\n            \"last_changed_at\": \"2026-11-09T03:00:00Z\",\n            \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n            \"last_confirmed_at\": \"2026-12-07T03:00:00Z\",\n            \"observed_at\": \"2026-11-09T03:00:00Z\",\n            \"value\": [\n              {\n                \"host\": \"mx.hosting-a.invalid\",\n                \"priority\": 10\n              }\n            ]\n          },\n          \"dns_ns\": {\n            \"basis\": \"observed\",\n            \"earlier\": [\n              {\n                \"observed_at\": \"2026-11-09T03:00:00Z\",\n                \"value\": [\n                  \"ns1.hosting-a.invalid\",\n                  \"ns2.hosting-a.invalid\"\n                ]\n              }\n            ],\n            \"evidence\": {\n              \"record_version\": \"obsv_aa9fe2447f725f1fadc3d71e\"\n            },\n            \"last_changed_at\": \"2026-11-23T03:00:00Z\",\n            \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n            \"last_confirmed_at\": \"2026-12-07T03:00:00Z\",\n            \"observed_at\": \"2026-11-23T03:00:00Z\",\n            \"value\": [\n              \"ns1.hosting-b.invalid\",\n              \"ns2.hosting-b.invalid\"\n            ]\n          },\n          \"spf_records\": {\n            \"basis\": \"observed\",\n            \"earlier\": [],\n            \"evidence\": {\n              \"record_version\": \"obsv_ed94ca560241ce898d6ecf4e\"\n            },\n            \"last_changed_at\": \"2026-11-09T03:00:00Z\",\n            \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n            \"last_confirmed_at\": \"2026-12-07T03:00:00Z\",\n            \"observed_at\": \"2026-11-09T03:00:00Z\",\n            \"value\": [\n              \"v=spf1 include:_spf.hosting-a.invalid -all\"\n            ]\n          }\n        },\n        \"findings\": [],\n        \"first_observed_at\": \"2026-11-09T03:00:00Z\",\n        \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n        \"last_observed_at\": \"2026-11-23T03:00:00Z\",\n        \"normalised\": false,\n        \"not_assessed\": [\n          {\n            \"item\": \"CAA\",\n            \"reason\": \"Not recorded\"\n          },\n          {\n            \"item\": \"DNSSEC\",\n            \"reason\": \"Not recorded\"\n          },\n          {\n            \"item\": \"DMARC\",\n            \"reason\": \"Not recorded\"\n          },\n          {\n            \"item\": \"Certificate verification\",\n            \"reason\": \"Not recorded\"\n          },\n          {\n            \"item\": \"Certificate expiry\",\n            \"reason\": \"Not recorded (this item is recorded only when present)\"\n          },\n          {\n            \"item\": \"HTTPS\",\n            \"reason\": \"Not recorded\"\n          },\n          {\n            \"item\": \"HSTS\",\n            \"reason\": \"Not recorded (this item is recorded only when present)\"\n          },\n          {\n            \"item\": \"Security headers\",\n            \"reason\": \"Not recorded\"\n          },\n          {\n            \"item\": \"DKIM\",\n            \"reason\": \"Not collected. A DKIM key is published under a selector chosen by the sender, and Observes does not collect or guess selectors\"\n          },\n          {\n            \"item\": \"Support for deprecated TLS versions\",\n            \"reason\": \"Not collected. Observes' client refuses versions before TLS 1.2, so it cannot see whether a server still offers them\"\n          }\n        ],\n        \"not_recorded\": [\n          \"dns_a\",\n          \"dns_aaaa\",\n          \"dns_www_cname\",\n          \"dns_caa\",\n          \"dns_ds\",\n          \"spf_assessment\",\n          \"dmarc_records\",\n          \"dmarc_assessment\",\n          \"mta_sts_records\",\n          \"tls_rpt_records\",\n          \"bimi_records\",\n          \"tls_certificate\",\n          \"tls_verification\",\n          \"tls_session\",\n          \"tls_validation_level\",\n          \"https_available\",\n          \"http_status\",\n          \"http_redirect_target\",\n          \"hsts_assessment\",\n          \"http_security_headers\"\n        ],\n        \"requested_host\": \"ashgrove-synthetic.co.uk\",\n        \"served\": true,\n        \"served_as\": \"ashgrove-synthetic.co.uk\",\n        \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n        \"snapshot_as_of\": \"2026-12-07T04:00:00Z\",\n        \"withdrawn\": [],\n        \"withheld\": [\n          {\n            \"field\": \"dns_txt\",\n            \"reason\": \"Observes collects this field and does not serve it.\"\n          },\n          {\n            \"field\": \"http_etag\",\n            \"reason\": \"Observes collects this field and does not serve it.\"\n          },\n          {\n            \"field\": \"http_technology_banners\",\n            \"reason\": \"Observes collects this field and does not serve it.\"\n          },\n          {\n            \"field\": \"tls_certificate_identity\",\n            \"reason\": \"Observes collects this field and does not serve it.\"\n          }\n        ]\n      },\n      \"charge\": \"repeat_read\",\n      \"input\": {\n        \"domain\": \"ashgrove-synthetic.co.uk\"\n      },\n      \"status\": \"served\"\n    },\n    {\n      \"answer\": {\n        \"collection\": {\n          \"certificate_logged\": \"not_held\",\n          \"certificate_served\": {\n            \"failures\": \"not_recorded\",\n            \"last_checked_at\": \"not_recorded\",\n            \"last_confirmed_at\": \"not_recorded\"\n          },\n          \"dns\": {\n            \"failures\": 0,\n            \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n            \"last_confirmed_at\": \"2026-12-07T03:00:00Z\"\n          },\n          \"registry\": \"not_held\",\n          \"website\": {\n            \"failures\": \"not_recorded\",\n            \"last_checked_at\": \"not_recorded\",\n            \"last_confirmed_at\": \"not_recorded\"\n          }\n        },\n        \"domain\": \"birchfield-synthetic.co.uk\",\n        \"failed_checks\": [],\n        \"fields\": {\n          \"dns_mx\": {\n            \"basis\": \"observed\",\n            \"earlier\": [],\n            \"evidence\": {\n              \"record_version\": \"obsv_2b9f281fd761626a0f55e071\"\n            },\n            \"last_changed_at\": \"2026-11-09T03:00:00Z\",\n            \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n            \"last_confirmed_at\": \"2026-12-07T03:00:00Z\",\n            \"observed_at\": \"2026-11-09T03:00:00Z\",\n            \"value\": [\n              {\n                \"host\": \"mx.hosting-a.invalid\",\n                \"priority\": 10\n              }\n            ]\n          },\n          \"dns_ns\": {\n            \"basis\": \"observed\",\n            \"earlier\": [],\n            \"evidence\": {\n              \"record_version\": \"obsv_3e65b38f3d4239ed4f7cb1b6\"\n            },\n            \"last_changed_at\": \"2026-11-09T03:00:00Z\",\n            \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n            \"last_confirmed_at\": \"2026-12-07T03:00:00Z\",\n            \"observed_at\": \"2026-11-09T03:00:00Z\",\n            \"value\": [\n              \"ns1.hosting-a.invalid\",\n              \"ns2.hosting-a.invalid\"\n            ]\n          },\n          \"spf_records\": {\n            \"basis\": \"observed\",\n            \"earlier\": [],\n            \"evidence\": {\n              \"record_version\": \"obsv_23f8b58759a3d429e6268fe3\"\n            },\n            \"last_changed_at\": \"2026-11-09T03:00:00Z\",\n            \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n            \"last_confirmed_at\": \"2026-12-07T03:00:00Z\",\n            \"observed_at\": \"2026-11-09T03:00:00Z\",\n            \"value\": [\n              \"v=spf1 include:_spf.hosting-a.invalid -all\"\n            ]\n          }\n        },\n        \"findings\": [],\n        \"first_observed_at\": \"2026-11-09T03:00:00Z\",\n        \"last_checked_at\": \"2026-12-07T03:00:00Z\",\n        \"last_observed_at\": \"2026-11-09T03:00:00Z\",\n        \"normalised\": false,\n        \"not_assessed\": [\n          {\n            \"item\": \"CAA\",\n            \"reason\": \"Not recorded\"\n          },\n          {\n            \"item\": \"DNSSEC\",\n            \"reason\": \"Not recorded\"\n          },\n          {\n            \"item\": \"DMARC\",\n            \"reason\": \"Not recorded\"\n          },\n          {\n            \"item\": \"Certificate verification\",\n            \"reason\": \"Not recorded\"\n          },\n          {\n            \"item\": \"Certificate expiry\",\n            \"reason\": \"Not recorded (this item is recorded only when present)\"\n          },\n          {\n            \"item\": \"HTTPS\",\n            \"reason\": \"Not recorded\"\n          },\n          {\n            \"item\": \"HSTS\",\n            \"reason\": \"Not recorded (this item is recorded only when present)\"\n          },\n          {\n            \"item\": \"Security headers\",\n            \"reason\": \"Not recorded\"\n          },\n          {\n            \"item\": \"DKIM\",\n            \"reason\": \"Not collected. A DKIM key is published under a selector chosen by the sender, and Observes does not collect or guess selectors\"\n          },\n          {\n            \"item\": \"Support for deprecated TLS versions\",\n            \"reason\": \"Not collected. Observes' client refuses versions before TLS 1.2, so it cannot see whether a server still offers them\"\n          }\n        ],\n        \"not_recorded\": [\n          \"dns_a\",\n          \"dns_aaaa\",\n          \"dns_www_cname\",\n          \"dns_caa\",\n          \"dns_ds\",\n          \"spf_assessment\",\n          \"dmarc_records\",\n          \"dmarc_assessment\",\n          \"mta_sts_records\",\n          \"tls_rpt_records\",\n          \"bimi_records\",\n          \"tls_certificate\",\n          \"tls_verification\",\n          \"tls_session\",\n          \"tls_validation_level\",\n          \"https_available\",\n          \"http_status\",\n          \"http_redirect_target\",\n          \"hsts_assessment\",\n          \"http_security_headers\"\n        ],\n        \"requested_host\": \"birchfield-synthetic.co.uk\",\n        \"served\": true,\n        \"served_as\": \"birchfield-synthetic.co.uk\",\n        \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n        \"snapshot_as_of\": \"2026-12-07T04:00:00Z\",\n        \"withdrawn\": [],\n        \"withheld\": [\n          {\n            \"field\": \"dns_txt\",\n            \"reason\": \"Observes collects this field and does not serve it.\"\n          },\n          {\n            \"field\": \"http_etag\",\n            \"reason\": \"Observes collects this field and does not serve it.\"\n          },\n          {\n            \"field\": \"http_technology_banners\",\n            \"reason\": \"Observes collects this field and does not serve it.\"\n          },\n          {\n            \"field\": \"tls_certificate_identity\",\n            \"reason\": \"Observes collects this field and does not serve it.\"\n          }\n        ]\n      },\n      \"charge\": \"new_unit\",\n      \"input\": {\n        \"domain\": \"birchfield-synthetic.co.uk\"\n      },\n      \"status\": \"served\"\n    },\n    {\n      \"input\": {\n        \"domain\": \"not a domain\"\n      },\n      \"reason\": \"invalid\",\n      \"status\": \"rejected\"\n    }\n  ],\n  \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n  \"snapshot_as_of\": \"2026-12-07T04:00:00Z\"\n}",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "batch (synthetic)",
+          "originalRequest": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"items\": [\n    {\n      \"domain\": \"ashgrove-synthetic.co.uk\"\n    },\n    {\n      \"domain\": \"birchfield-synthetic.co.uk\"\n    },\n    {\n      \"domain\": \"not a domain\"\n    }\n  ]\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "batch"
+              ],
+              "raw": "{{baseUrl}}/v1/domains/batch"
+            }
+          },
+          "status": "200"
+        }
+      ]
+    },
+    {
+      "name": "Your plan, allowances and use this period",
+      "request": {
+        "description": "Your plan, allowances and use this period",
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "usage"
+          ],
+          "raw": "{{baseUrl}}/v1/usage"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"account_id\": \"standard\",\n  \"batch_max_rows\": 100,\n  \"billing_period\": {\n    \"period\": \"2026-12\",\n    \"resets_at\": \"2027-01-01T00:00:00Z\",\n    \"starts_at\": \"2026-12-01T00:00:00Z\"\n  },\n  \"domain_repeat_reads\": 6,\n  \"domain_unbilled_lookups\": {\n    \"allowance\": 2000,\n    \"used\": 1\n  },\n  \"keys\": [\n    {\n      \"environment\": \"live\",\n      \"key_id\": \"<key id>\",\n      \"label\": \"standard-live\",\n      \"last_used_at\": \"<when this key was last used, or null>\",\n      \"requests_this_period\": 0,\n      \"revoked\": false\n    },\n    {\n      \"environment\": \"test\",\n      \"key_id\": \"<key id>\",\n      \"label\": \"standard-test\",\n      \"last_used_at\": \"<when this key was last used, or null>\",\n      \"requests_this_period\": 0,\n      \"revoked\": false\n    }\n  ],\n  \"plan\": \"build\",\n  \"repeat_reads\": 0,\n  \"requests\": 0,\n  \"scopes\": [\n    \"batch:read\",\n    \"domain:read\",\n    \"domain_history:read\",\n    \"evidence:read\",\n    \"identity:read\",\n    \"surface:read\"\n  ],\n  \"unbilled_lookups\": {\n    \"allowance\": 2000,\n    \"used\": 0\n  },\n  \"unique_businesses\": {\n    \"allowance\": 1000,\n    \"remaining\": 1000,\n    \"used\": 0\n  },\n  \"unique_domains\": {\n    \"allowance\": 1000,\n    \"remaining\": 997,\n    \"used\": 3\n  }\n}",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "usage (synthetic)",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "usage"
+              ],
+              "raw": "{{baseUrl}}/v1/usage"
+            }
+          },
+          "status": "200"
+        }
+      ]
+    },
+    {
+      "name": "Version evidence for a list of your own domains against one public advisory (potential exposure only)",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\n  \"advisory\": \"CVE-2026-90001\",\n  \"items\": [\n    {\n      \"domain\": \"ashgrove-synthetic.co.uk\"\n    },\n    {\n      \"domain\": \"birchfield-synthetic.co.uk\"\n    },\n    {\n      \"domain\": \"quarrybank-synthetic.co.uk\"\n    }\n  ]\n}"
+        },
+        "description": "Needs `exposure:read` and `batch:read` as well as `domain:read`. `exposure:read` is granted to a named account by the operator; no plan carries it and it cannot be self-served. The request names one advisory and the domains you supply: there is no listing and no search across domains. Each row is the answer `GET /v1/domains/{domain}/exposure` gives for that domain, all at one snapshot. Up to your plan's `batch_max_rows` rows. Each row costs one rate-limit token and, for a domain new this period, one unit. Rows past the allowance are answered `quota_exceeded` and are not read. The route takes no parameter.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "domains",
+            "exposure",
+            "batch"
+          ],
+          "raw": "{{baseUrl}}/v1/domains/exposure/batch"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"advisory\": {\n    \"aliases\": [],\n    \"id\": \"CVE-2026-90001\",\n    \"modified\": null,\n    \"published\": \"2026-12-01T12:00:00Z\",\n    \"revision\": {\n      \"digest\": \"sha256:b797fb7b2dc0a6aa\",\n      \"loaded_at\": null\n    },\n    \"source\": \"synthetic-demo\",\n    \"source_label\": null,\n    \"source_notice\": null,\n    \"withdrawn_at\": null\n  },\n  \"counts\": {\n    \"busy\": 0,\n    \"not_served\": 1,\n    \"quota_exceeded\": 0,\n    \"rejected\": 0,\n    \"served\": 2,\n    \"submitted\": 3,\n    \"unique_domains\": 3\n  },\n  \"provenance\": {\n    \"attribution\": \"Collected by Observes.\",\n    \"environment\": \"live\",\n    \"receipt\": \"<signed receipt>\",\n    \"request_id\": \"<request id>\",\n    \"scopes\": [\n      \"batch:read\",\n      \"domain:read\",\n      \"domain_history:read\",\n      \"evidence:read\",\n      \"exposure:read\",\n      \"identity:read\",\n      \"surface:read\"\n    ],\n    \"served_at\": \"2026-12-11T12:00:00Z\",\n    \"suffix_list\": {\n      \"commit\": \"e56d8b1472585675d92eb86b4e02a140a6ef11e0\",\n      \"commit_date\": \"2026-11-16T22:30:44Z\",\n      \"upstream\": \"https://github.com/publicsuffix/list\"\n    }\n  },\n  \"results\": [\n    {\n      \"answer\": {\n        \"advisory\": {\n          \"aliases\": [],\n          \"id\": \"CVE-2026-90001\",\n          \"modified\": null,\n          \"published\": \"2026-12-01T12:00:00Z\",\n          \"revision\": {\n            \"digest\": \"sha256:b797fb7b2dc0a6aa\",\n            \"loaded_at\": null\n          },\n          \"source\": \"synthetic-demo\",\n          \"source_label\": null,\n          \"source_notice\": null,\n          \"withdrawn_at\": null\n        },\n        \"caveat\": \"A shown version is evidence that a version string was shown. It is not the patched state of the host: fixes are often applied without changing the version shown. This is a potential exposure only.\",\n        \"current\": [\n          {\n            \"basis\": \"declared\",\n            \"confidence\": \"high\",\n            \"failed_checks\": null,\n            \"last_checked_at\": \"2026-12-07T02:00:00Z\",\n            \"last_confirmed_at\": \"2026-12-07T02:00:00Z\",\n            \"marker_source\": \"header:server\",\n            \"observed_at\": \"2026-11-09T02:00:00Z\",\n            \"product\": \"nginx\",\n            \"reading_complete\": true,\n            \"shown_since\": \"2026-11-09T02:00:00Z\",\n            \"state\": \"potentially_affected\",\n            \"version_shown\": \"1.24.0\"\n          }\n        ],\n        \"domain\": \"ashgrove-synthetic.co.uk\",\n        \"evidence_recorded\": true,\n        \"intervals\": [\n          {\n            \"basis\": \"declared\",\n            \"ended\": null,\n            \"first_observed_in_range\": \"2026-11-09T02:00:00Z\",\n            \"last_observed_in_range\": \"2026-12-07T02:00:00Z\",\n            \"product\": \"nginx\",\n            \"readings_in_range\": 5,\n            \"versions_shown\": [\n              \"1.24.0\"\n            ]\n          }\n        ],\n        \"normalised\": false,\n        \"readings\": [\n          {\n            \"basis\": \"declared\",\n            \"failed_checks\": null,\n            \"last_checked_at\": \"2026-12-07T02:00:00Z\",\n            \"last_confirmed_at\": \"2026-12-07T02:00:00Z\",\n            \"observed_at\": \"2026-11-09T02:00:00Z\",\n            \"reading_complete\": true,\n            \"shown_since\": \"2026-11-09T02:00:00Z\"\n          }\n        ],\n        \"requested_host\": \"ashgrove-synthetic.co.uk\",\n        \"rules_version\": \"exposure-rules/4\",\n        \"served\": true,\n        \"served_as\": \"ashgrove-synthetic.co.uk\",\n        \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n        \"snapshot_as_of\": \"2026-12-07T04:00:00Z\",\n        \"stale_after_days\": 21,\n        \"statements\": [\n          {\n            \"advisory_preconditions\": \"not_assessed\",\n            \"advisory_relation\": \"potentially_affected\",\n            \"basis\": \"declared\",\n            \"caveat\": \"A shown version is evidence that a version string was shown. It is not the patched state of the host: fixes are often applied without changing the version shown. This is a potential exposure only.\",\n            \"change\": \"unchanged\",\n            \"change_acceptance\": \"unaccepted\",\n            \"change_wording\": \"change not yet validated\",\n            \"confidence\": \"high\",\n            \"evidence_basis\": \"declared\",\n            \"product\": \"nginx\",\n            \"reading_incomplete\": false,\n            \"reading_quality\": \"fresh\",\n            \"searched_not_found\": false,\n            \"unit\": \"domain\",\n            \"version_shown\": \"1.24.0\"\n          },\n          {\n            \"advisory_preconditions\": \"not_assessed\",\n            \"advisory_relation\": null,\n            \"basis\": \"inferred\",\n            \"caveat\": \"A shown version is evidence that a version string was shown. It is not the patched state of the host: fixes are often applied without changing the version shown. This is a potential exposure only.\",\n            \"change\": null,\n            \"change_acceptance\": \"unaccepted\",\n            \"change_wording\": null,\n            \"confidence\": null,\n            \"evidence_basis\": null,\n            \"product\": \"nginx\",\n            \"reading_incomplete\": false,\n            \"reading_quality\": \"not_recorded\",\n            \"searched_not_found\": false,\n            \"unit\": \"domain\",\n            \"version_shown\": null\n          }\n        ],\n        \"vocab_version\": \"evidence-vocab/3\",\n        \"withdrawn\": []\n      },\n      \"charge\": \"repeat_read\",\n      \"input\": {\n        \"domain\": \"ashgrove-synthetic.co.uk\"\n      },\n      \"status\": \"served\"\n    },\n    {\n      \"answer\": {\n        \"advisory\": {\n          \"aliases\": [],\n          \"id\": \"CVE-2026-90001\",\n          \"modified\": null,\n          \"published\": \"2026-12-01T12:00:00Z\",\n          \"revision\": {\n            \"digest\": \"sha256:b797fb7b2dc0a6aa\",\n            \"loaded_at\": null\n          },\n          \"source\": \"synthetic-demo\",\n          \"source_label\": null,\n          \"source_notice\": null,\n          \"withdrawn_at\": null\n        },\n        \"caveat\": \"A shown version is evidence that a version string was shown. It is not the patched state of the host: fixes are often applied without changing the version shown. This is a potential exposure only.\",\n        \"current\": [\n          {\n            \"basis\": \"declared\",\n            \"confidence\": \"high\",\n            \"failed_checks\": null,\n            \"last_checked_at\": \"2026-12-07T02:00:00Z\",\n            \"last_confirmed_at\": \"2026-12-07T02:00:00Z\",\n            \"marker_source\": \"header:server\",\n            \"observed_at\": \"2026-12-07T02:00:00Z\",\n            \"product\": \"nginx\",\n            \"reading_complete\": true,\n            \"shown_since\": \"2026-12-07T02:00:00Z\",\n            \"state\": \"outside_affected_range\",\n            \"version_shown\": \"1.26.3\"\n          }\n        ],\n        \"domain\": \"birchfield-synthetic.co.uk\",\n        \"evidence_recorded\": true,\n        \"intervals\": [\n          {\n            \"basis\": \"declared\",\n            \"ended\": {\n              \"observed_at\": \"2026-12-07T02:00:00Z\",\n              \"signal\": \"version_outside_range\",\n              \"version_shown\": \"1.26.3\"\n            },\n            \"first_observed_in_range\": \"2026-11-09T02:00:00Z\",\n            \"last_observed_in_range\": \"2026-11-30T02:00:00Z\",\n            \"product\": \"nginx\",\n            \"readings_in_range\": 4,\n            \"versions_shown\": [\n              \"1.24.0\"\n            ]\n          }\n        ],\n        \"normalised\": false,\n        \"readings\": [\n          {\n            \"basis\": \"declared\",\n            \"failed_checks\": null,\n            \"last_checked_at\": \"2026-12-07T02:00:00Z\",\n            \"last_confirmed_at\": \"2026-12-07T02:00:00Z\",\n            \"observed_at\": \"2026-12-07T02:00:00Z\",\n            \"reading_complete\": true,\n            \"shown_since\": \"2026-12-07T02:00:00Z\"\n          }\n        ],\n        \"requested_host\": \"birchfield-synthetic.co.uk\",\n        \"rules_version\": \"exposure-rules/4\",\n        \"served\": true,\n        \"served_as\": \"birchfield-synthetic.co.uk\",\n        \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n        \"snapshot_as_of\": \"2026-12-07T04:00:00Z\",\n        \"stale_after_days\": 21,\n        \"statements\": [\n          {\n            \"advisory_preconditions\": \"not_assessed\",\n            \"advisory_relation\": \"outside_affected_range\",\n            \"basis\": \"declared\",\n            \"caveat\": \"A shown version is evidence that a version string was shown. It is not the patched state of the host: fixes are often applied without changing the version shown. This is a potential exposure only.\",\n            \"change\": \"version_outside_range\",\n            \"change_acceptance\": \"unaccepted\",\n            \"change_wording\": \"change not yet validated\",\n            \"confidence\": \"high\",\n            \"evidence_basis\": \"declared\",\n            \"product\": \"nginx\",\n            \"reading_incomplete\": false,\n            \"reading_quality\": \"fresh\",\n            \"searched_not_found\": false,\n            \"unit\": \"domain\",\n            \"version_shown\": \"1.26.3\"\n          },\n          {\n            \"advisory_preconditions\": \"not_assessed\",\n            \"advisory_relation\": null,\n            \"basis\": \"inferred\",\n            \"caveat\": \"A shown version is evidence that a version string was shown. It is not the patched state of the host: fixes are often applied without changing the version shown. This is a potential exposure only.\",\n            \"change\": null,\n            \"change_acceptance\": \"unaccepted\",\n            \"change_wording\": null,\n            \"confidence\": null,\n            \"evidence_basis\": null,\n            \"product\": \"nginx\",\n            \"reading_incomplete\": false,\n            \"reading_quality\": \"not_recorded\",\n            \"searched_not_found\": false,\n            \"unit\": \"domain\",\n            \"version_shown\": null\n          }\n        ],\n        \"vocab_version\": \"evidence-vocab/3\",\n        \"withdrawn\": []\n      },\n      \"charge\": \"repeat_read\",\n      \"input\": {\n        \"domain\": \"birchfield-synthetic.co.uk\"\n      },\n      \"status\": \"served\"\n    },\n    {\n      \"answer\": {\n        \"domain\": \"quarrybank-synthetic.co.uk\",\n        \"normalised\": false,\n        \"requested_host\": \"quarrybank-synthetic.co.uk\",\n        \"served\": false,\n        \"served_as\": \"quarrybank-synthetic.co.uk\",\n        \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n        \"snapshot_as_of\": \"2026-12-07T04:00:00Z\"\n      },\n      \"charge\": \"repeat_read\",\n      \"input\": {\n        \"domain\": \"quarrybank-synthetic.co.uk\"\n      },\n      \"status\": \"not_served\"\n    }\n  ],\n  \"snapshot\": \"v93217cb3.ba3fdf3c4ef0912d9c60ee9da8bf69c6\",\n  \"snapshot_as_of\": \"2026-12-07T04:00:00Z\"\n}",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "name": "exposure_batch (synthetic)",
+          "originalRequest": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"advisory\": \"CVE-2026-90001\",\n  \"items\": [\n    {\n      \"domain\": \"ashgrove-synthetic.co.uk\"\n    },\n    {\n      \"domain\": \"birchfield-synthetic.co.uk\"\n    },\n    {\n      \"domain\": \"quarrybank-synthetic.co.uk\"\n    }\n  ]\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domains",
+                "exposure",
+                "batch"
+              ],
+              "raw": "{{baseUrl}}/v1/domains/exposure/batch"
+            }
+          },
+          "status": "200"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://sandbox.observesdata.com"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    },
+    {
+      "key": "domain",
+      "value": "example.co.uk"
+    }
+  ]
+}

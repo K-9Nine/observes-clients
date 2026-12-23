@@ -1,0 +1,87 @@
+# Publish one package when its version tag is pushed: python-v<version>, js-v<version> or n8n-v<version>.
+# Trusted publishing only (NHH 15 Dec 2026, card line 2-13): no token is stored. PyPI and npm each trust this file
+# in this repository and the named environment; give both environments required reviewers so a tag alone can't publish.
+# Each package is built in a job that cannot mint a publishing token; the publish job installs and runs nothing but
+# the pinned publish step on the built artefact. The tag's version must equal the package's version.
+name: publish
+on:
+  push:
+    tags: ["python-v*", "js-v*", "n8n-v*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: build
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          case "$GITHUB_REF_NAME" in
+            python-v*)
+              v=$(python3 -c "import tomllib;print(tomllib.load(open('python/pyproject.toml','rb'))['project']['version'])")
+              [ "python-v$v" = "$GITHUB_REF_NAME" ] || { echo "::error::tag $GITHUB_REF_NAME is not python-v$v"; exit 1; }
+              python3 -m pip install --quiet build==1.2.2
+              python3 -m build --outdir out python;;
+            js-v*|n8n-v*)
+              dir=${GITHUB_REF_NAME%%-v*}; v=${GITHUB_REF_NAME#*-v}
+              [ "$(node -p "require('./$dir/package.json').version")" = "$v" ] || { echo "::error::tag $GITHUB_REF_NAME does not match $dir/package.json"; exit 1; }
+              (cd "$dir" && npm pack --pack-destination ../out);;
+          esac
+          sha256sum out/*
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: package
+          path: out/
+          if-no-files-found: error
+  pypi:
+    if: startsWith(github.ref_name, 'python-v')
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: package
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@aef6c9b6e301dc803e1bc9133e9ce67ae9b0906b # v1.14.3
+        with:
+          packages-dir: dist/
+  npm:
+    if: startsWith(github.ref_name, 'js-v') || startsWith(github.ref_name, 'n8n-v')
+    needs: build
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: package
+          path: dist/
+      - name: publish
+        run: |
+          set -euo pipefail
+          # Trusted publishing needs npm 11.5.1 or later; use the npm that ships with Node 24, never a fetched one.
+          node -e "const [a,b,c]=process.argv[1].split('.').map(Number);process.exit(a>11||(a==11&&(b>5||(b==5&&c>=1)))?0:1)" "$(npm --version)" \
+            || { echo "::error::npm $(npm --version) is older than 11.5.1"; exit 1; }
+          npm publish dist/*.tgz --provenance --access public
