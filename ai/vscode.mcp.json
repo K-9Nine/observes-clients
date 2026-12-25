@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "observes-key",
+      "description": "A free sandbox test key, no account needed: https://observesdata.com/guides/domain-api/sandbox-quickstart",
+      "password": true
+    }
+  ],
+  "servers": {
+    "observes": {
+      "type": "http",
+      "url": "https://sandbox.observesdata.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:observes-key}"
+      }
+    }
+  }
+}

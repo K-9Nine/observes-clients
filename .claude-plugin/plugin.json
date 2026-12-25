@@ -1,0 +1,21 @@
+{
+  "name": "observes",
+  "version": "0.1.0",
+  "description": "Dated DNS, email and certificate history for UK domains, with evidence. Sandbox: synthetic data.",
+  "author": {
+    "name": "Observes"
+  },
+  "homepage": "https://observesdata.com/for/ai-developers",
+  "repository": "https://github.com/K-9Nine/observes-clients",
+  "license": "MIT",
+  "keywords": [
+    "domain",
+    "dns",
+    "history",
+    "email-security",
+    "certificates",
+    "uk"
+  ],
+  "privacyPolicyUrl": "https://observesdata.com/privacy",
+  "mcpServers": "./ai/claude-code.mcp.json"
+}

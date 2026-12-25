@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.observesdata/sandbox",
+  "title": "Observes UK domain history (sandbox)",
+  "description": "UK domain history API; free sandbox serves synthetic data only.",
+  "version": "0.1.0",
+  "websiteUrl": "https://observesdata.com/for/ai-developers",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sandbox.observesdata.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer, a space, then your key. A free sandbox test key, no account needed: https://observesdata.com/guides/domain-api/sandbox-quickstart",
+          "value": "Bearer {observes_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "observes_key": {
+              "description": "A free sandbox test key, no account needed: https://observesdata.com/guides/domain-api/sandbox-quickstart",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

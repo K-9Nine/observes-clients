@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "observes": {
+      "type": "http",
+      "url": "https://sandbox.observesdata.com/mcp",
+      "tools": [
+        "get_domain",
+        "lookup_domain",
+        "get_domain_history",
+        "get_domain_changes",
+        "get_usage"
+      ],
+      "headers": {
+        "Authorization": "Bearer $COPILOT_MCP_OBSERVES_KEY"
+      }
+    }
+  }
+}

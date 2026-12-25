@@ -1,0 +1,30 @@
+{
+  "name": "observes",
+  "version": "0.1.0",
+  "description": "Dated DNS, email and certificate history for UK domains, with evidence. Sandbox: synthetic data.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "observes": {
+      "type": "http",
+      "url": "https://sandbox.observesdata.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${OBSERVES_KEY}"
+      },
+      "includeTools": [
+        "get_domain",
+        "lookup_domain",
+        "get_domain_history",
+        "get_domain_changes",
+        "get_usage"
+      ]
+    }
+  },
+  "settings": [
+    {
+      "name": "Observes key",
+      "description": "A free sandbox test key, no account needed: https://observesdata.com/guides/domain-api/sandbox-quickstart",
+      "envVar": "OBSERVES_KEY",
+      "sensitive": true
+    }
+  ]
+}

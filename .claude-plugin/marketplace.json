@@ -1,0 +1,16 @@
+{
+  "name": "observes",
+  "owner": {
+    "name": "Observes"
+  },
+  "metadata": {
+    "description": "Dated DNS, email and certificate history for UK domains, with evidence. Sandbox: synthetic data."
+  },
+  "plugins": [
+    {
+      "name": "observes",
+      "source": "./",
+      "description": "Dated DNS, email and certificate history for UK domains, with evidence. Sandbox: synthetic data."
+    }
+  ]
+}

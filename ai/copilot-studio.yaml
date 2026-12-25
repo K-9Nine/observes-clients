@@ -1,0 +1,26 @@
+swagger: "2.0"
+info:
+  title: Observes UK domain history
+  description: "Dated DNS, email and certificate history for UK domains, with evidence. Sandbox: synthetic data."
+  version: 0.1.0
+host: sandbox.observesdata.com
+basePath: /
+schemes:
+  - https
+securityDefinitions:
+  observes_key:
+    type: apiKey
+    in: header
+    name: Authorization
+security:
+  - observes_key: []
+paths:
+  /mcp:
+    post:
+      summary: Observes UK domain history
+      description: Dated DNS, email and certificate records for a UK domain you name, with history and changes.
+      x-ms-agentic-protocol: mcp-streamable-1.0
+      operationId: InvokeObserves
+      responses:
+        "200":
+          description: Success

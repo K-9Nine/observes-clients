@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "observes": {
+      "type": "http",
+      "url": "https://sandbox.observesdata.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:OBSERVES_KEY}"
+      }
+    }
+  }
+}
